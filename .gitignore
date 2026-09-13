@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# raw model output is archived separately, never commit it
+wrfout_d0[12]_2021*
+*.h5
+*.HDF5

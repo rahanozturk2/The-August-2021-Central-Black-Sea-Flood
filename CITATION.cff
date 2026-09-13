@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the manuscript below."
+title: "Orographic Control on the Location of Extreme Precipitation: The August 2021 Central Black Sea Flood — analysis code and data"
+type: software
+authors:
+  - family-names: "Öztürk"
+    given-names: "Rahan"
+    affiliation: "Istanbul Technical University"
+  - family-names: "Tan"
+    given-names: "Elçin"
+    affiliation: "Istanbul Technical University"
+repository-code: "https://github.com/rahanozturk2/The-August-2021-Central-Black-Sea-Flood"
+license: MIT
+date-released: "2026-09-13"
+preferred-citation:
+  type: article
+  title: "Orographic Control on the Location of Extreme Precipitation: The August 2021 Central Black Sea Flood"
+  authors:
+    - family-names: "Öztürk"
+      given-names: "Rahan"
+    - family-names: "Tan"
+      given-names: "Elçin"
+  year: 2026
+  notes: "in preparation"

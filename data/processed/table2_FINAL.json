@@ -1,0 +1,54 @@
+{
+  "note": "NIHAI Table 2. IMERG birim hatasi (x0.5) duzeltilmis haliyle hesaplandi.",
+  "window": "2021-08-09 00:00 - 2021-08-12 23:00 UTC (96 saat, sol kenar etiketli)",
+  "box": "lat 41.5-42.25, lon 33.0-35.5",
+  "threshold_mm_per_h": 1.0,
+  "alpha": 0.25,
+  "imerg_product": "GPM IMERG Late Run V07B (3B-HHR-L), x0.5 duzeltmesi uygulandi",
+  "scripts": [
+    "09_imerg_fix.py",
+    "10_make_imerg_fixed.py"
+  ],
+  "rows": [
+    {
+      "scheme": "MP6 (WSM6)",
+      "run": "era5_micro6_sstoff",
+      "max_total_precip_mm": 484.58,
+      "POD": 0.285,
+      "FAR": 0.297,
+      "TSS_alpha": 0.268
+    },
+    {
+      "scheme": "MP8 (Thompson)",
+      "run": "era5_micro8_sstoff",
+      "max_total_precip_mm": 463.71,
+      "POD": 0.251,
+      "FAR": 0.29,
+      "TSS_alpha": 0.235
+    },
+    {
+      "scheme": "MP9 (Milbrandt)",
+      "run": "era5_micro9_sstoff",
+      "max_total_precip_mm": 482.52,
+      "POD": 0.267,
+      "FAR": 0.26,
+      "TSS_alpha": 0.253
+    },
+    {
+      "scheme": "MP10 (Morrison)",
+      "run": "era5_micro10_sstoff",
+      "max_total_precip_mm": 480.64,
+      "POD": 0.265,
+      "FAR": 0.32,
+      "TSS_alpha": 0.246
+    },
+    {
+      "scheme": "MP28 (Aerosol-aware)",
+      "run": "era5_micro28new_sstoff",
+      "max_total_precip_mm": 501.99,
+      "POD": 0.284,
+      "FAR": 0.313,
+      "TSS_alpha": 0.265
+    }
+  ]
+}
