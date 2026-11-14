@@ -37,7 +37,11 @@ RUNS = {
     "MP28 (aerosol-aware Thompson)": "era5_micro28new_sstoff",
 }
 
-BOX = dict(lat=(41.5, 42.0), lon=(33.5, 35.0))     # eski notebook kutusu
+# Rev1 (2026-11-14): (A) noktasi artik KARA uzerinde, ruzgar ustu yamacta ve gozlenen
+# maksimumun (Bozkurt/Devrekani) cevresinde aranir. Eski kutu (41.5-42.0N, 33.5-35.0E,
+# kara+deniz) MP9 icin noktayi 34.65E'ye kaydiriyordu; Table 2'nin eski kutusu ise dort
+# semada maksimumu denize (~35.5E) dusuruyordu. Eski onbellek: notes/fig7_series_OLDBOX.json
+BOX = dict(lat=(41.7, 42.25), lon=(33.5, 34.5))     # + LANDMASK == 1
 BOZKURT = (41.7947, 34.1275)
 
 
@@ -56,11 +60,12 @@ def load(run):
         if i == 0:
             LAT = np.asarray(nc.variables["XLAT"][0])
             LON = np.asarray(nc.variables["XLONG"][0])
+            LM = np.asarray(nc.variables["LANDMASK"][0])
         nc.close()
     a = np.concatenate(acc, 0)
     h = np.diff(a, axis=0)
     h = np.where(h >= 0, h, 0.0)          # saatlik yagis, sol kenar etiketli
-    return ts[:-1], h, a[-1], LAT, LON
+    return ts[:-1], h, a[-1] - a[0], LAT, LON, LM
 
 
 if __name__ == "__main__":
@@ -68,9 +73,9 @@ if __name__ == "__main__":
     print(f"  {'sema':32s} {'tanim':10s} {'pik (mm/h)':>11s}  zaman")
     print("  " + "-" * 76)
     for name, run in RUNS.items():
-        ts, h, tot, LAT, LON = load(run)
+        ts, h, tot, LAT, LON, LM = load(run)
         box = ((LAT >= BOX["lat"][0]) & (LAT <= BOX["lat"][1]) &
-               (LON >= BOX["lon"][0]) & (LON <= BOX["lon"][1]))
+               (LON >= BOX["lon"][0]) & (LON <= BOX["lon"][1]) & (LM == 1))
 
         # (A) sabit nokta: olay toplami en yuksek grid
         iy, ix = np.unravel_index(np.argmax(np.where(box, tot, -1)), tot.shape)
@@ -87,6 +92,7 @@ if __name__ == "__main__":
         out[name] = dict(
             times=ts,
             A=dict(series=sA.tolist(), lat=float(LAT[iy, ix]), lon=float(LON[iy, ix]),
+                   j=int(iy), i=int(ix), total=float(tot[iy, ix]),
                    peak=float(sA.max()), peak_time=ts[int(np.argmax(sA))]),
             B=dict(series=sB.tolist(),
                    peak=float(sB.max()), peak_time=ts[int(np.argmax(sB))]),

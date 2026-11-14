@@ -102,10 +102,9 @@ def main():
                 arrowprops=dict(arrowstyle="-|>", lw=2.2, color="#D55E00",
                                 shrinkA=0, shrinkB=8))
     onx = (dt_[i] + pd.Timedelta(hours=1)).strftime("%H:%M")
-    ax.annotate(f"Highest observed rate  {dv[i]:.1f} mm h$^{{-1}}$\n"
-                f"Devrekani, {dt_[i].strftime('%d %b')}, "
-                f"{dt_[i].strftime('%H:%M')}–{onx} UTC\n"
-                f"— the same hour as the MP28 peak",
+    ax.annotate(f"Devrekani/Kuz peak  {dv[i]:.1f} mm h$^{{-1}}$\n"
+                f"{dt_[i].strftime('%d %b')}, "
+                f"{dt_[i].strftime('%H:%M')}–{onx} UTC",
                 xy=(dt_[i] + Q3, dv[i]),
                 xytext=(pd.Timestamp("2021-08-11 18:10"), 44),
                 fontsize=BASE - 4, fontweight="bold", ha="center", zorder=9,
@@ -128,7 +127,7 @@ def main():
               handletextpad=0.6)
 
     fig.subplots_adjust(left=0.062, right=0.985, top=0.965, bottom=0.255)
-    save(fig, "figure_07_hyetograph")
+    save(fig, "figure_07_hyetograph_rev1")
     plt.close(fig)
 
     print(f"  {'sema':32s} {'pik (mm/h)':>11s}  zaman (sol kenar)")

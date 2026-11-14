@@ -10,15 +10,28 @@ the MP9 run used `mp_physics = 9` with everything else identical. The
 Mountain-OFF run used the control namelist with the modified static file
 described below.
 
+The namelist files of the MP9 and Mountain-OFF runs were not kept with their
+output. `namelist.input.MP9` and `namelist.input.MP28_mountain_off` were
+therefore reconstructed: the first is the MP8 namelist with `mp_physics = 9`,
+the second is identical to the control namelist. The settings stored in the
+global attributes of the wrfout files of the two runs (physics options,
+diffusion, damping, time step, nesting) agree with these reconstructions.
+
 Key settings: WRF v4.4.1; D01 3 km 199×181 (staggered), D02 1 km 298×298,
 45 levels, p_top 50 hPa; time step 15 s; ERA5 boundaries every 6 h;
 `physics_suite = 'CONUS'` with `cu_physics = 0` on both domains; YSU PBL,
 MM5 surface layer, Noah LSM, RRTM longwave, Dudhia shortwave;
 hourly output on D02 (`history_interval = 180, 60`).
 
-## `geo_em/`
+## `geo_em/` and `geo_em_mountain_off/`
 
-WPS static files of the two domains (control terrain).
+`geo_em/`: WPS static files of the two domains with the control terrain.
+`geo_em_mountain_off/`: the same files with the flattened terrain used in the
+Mountain-OFF experiment.
+
+Correction in revision 1: in the first version of this repository,
+`geo_em/` contained the Mountain-OFF files by mistake. They now contain the
+control terrain, and the Mountain-OFF files are in `geo_em_mountain_off/`.
 
 ## Mountain-OFF terrain
 
