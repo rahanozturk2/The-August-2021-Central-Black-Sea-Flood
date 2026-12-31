@@ -35,23 +35,44 @@ control terrain, and the Mountain-OFF files are in `geo_em_mountain_off/`.
 
 ## Mountain-OFF terrain
 
-The Mountain-OFF static file was produced from `geo_em.d0?.nc` with a Python
-pre-processing step: inside the box 39.09–42.07°N, 31.14–37.07°E the terrain
-was lowered to a base of 10–20 m, a Gaussian kernel (σ = 3 grid points, 25-point
-buffer) was applied at the edge of the box, and all water points
-(LANDMASK = 0) were set to zero elevation. The resulting terrain of both
-domains is stored, next to the control terrain, in
+The Mountain-OFF static files were produced from `geo_em.d0?.nc` with
+`make_mountain_off_terrain.py`:
+
+1. D01: the land between 40.00–42.25°N and 32.00–36.00°E was set to about 10 m
+   and blended linearly with the original terrain over 25 grid points (75 km)
+   around this area. With the transition zone, the modified land covers
+   39.35–42.10°N and 31.15–36.86°E.
+2. D02: the modified terrain was interpolated from D01 (land points only).
+3. All water points (LANDMASK = 0) were set to zero elevation. This includes
+   inland lakes, also 55 D01 points outside the modified area.
+
+The flat surface has a small random roughness (a few tenths of a metre) that
+was not seeded, so the script reproduces the archived files to within 0.4 m but
+not exactly. The files in `geo_em_mountain_off/` are the ones used in the run.
+The mean land elevation drops from 938 m to 13 m in D02 and from 1054 m to
+503 m in D01. The terrain of both domains is also stored in
 `../data/processed/wrf_static_d01.nc` and `wrf_static_d02.nc` (variables `HGT`
-and `HGT_OFF`) and shown in Fig. S1. The box flattens 37.6 % of D01 and 59.6 %
-of D02; the mean land elevation of D02 drops from 938 m to 13 m.
+and `HGT_OFF`) and shown in Fig. S1.
 
-## `idealized_2d/wrfout_d01_0001`
+Correction in version 2.0: earlier versions of this file gave 39.09–42.07°N,
+31.14–37.07°E, a height of 10–20 m and a Gaussian filter for the transition.
+These limits came from the inland lakes of step 3.
 
-Complete output of the idealized two-dimensional dry simulation (WRF v4.6.1,
-`em_hill2d_x` configuration): Agnesi hill with h = 1655 m and a = 5.37 km
-fitted to the WRF terrain along 34.32°E (Fig. 2), initialized with the
-upstream sounding of the control run at 42.2°N, 34.3°E on 11 August 2021
-09:00 UTC. Fig. 14 and `analysis/20_agnesi.py` read this file.
+## `idealized_2d/`
+
+Idealized two-dimensional dry simulation (WRF v4.6.1, `em_hill2d_x`): Agnesi
+hill with h = 1655 m and a = 5.37 km fitted to the WRF terrain along 34.32°E
+(Fig. 2).
+
+| file | content |
+|---|---|
+| `input_sounding` | profile of the control run at 42.25°N, 34.32°E on 11 August 2021 at 10:00 UTC: height (m), potential temperature (K), water vapour (0), u, v (m s⁻¹). The model x direction is north–south, so u is the magnitude of the meridional wind; the reversal of this wind above about 8.6 km in the control run is therefore not represented |
+| `namelist.input` | namelist of the run |
+| `module_initialize_ideal.F` | WRF file `dyn_em/module_initialize_ideal.F` with the hill parameters `hm = 1655.` and `xa = 5.37` (case `hill2d_x`) |
+| `wrfout_d01_0001` | complete output, read by `analysis/20_agnesi.py` (Fig. 15) |
+
+Correction in version 2.0: earlier versions of this file gave 09:00 UTC and
+42.2°N, 34.3°E for the sounding.
 
 ## Raw wrfout files
 

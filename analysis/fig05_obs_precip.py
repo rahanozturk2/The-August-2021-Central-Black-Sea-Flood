@@ -141,6 +141,7 @@ def main():
     # station event totals over WIN, derived from the MGM hourly records
     # (see data/obs/README.md)
     st = pd.read_csv(TOTALS)
+    st = st[st.valid_precip == 1].reset_index(drop=True)      # five stations without a valid rain record are excluded
     print(f"  istasyon sayisi = {len(st)}   max = {st.tot.max():.1f} mm "
           f"({st.loc[st.tot.idxmax(), 'Istasyon_Adi']})")
 

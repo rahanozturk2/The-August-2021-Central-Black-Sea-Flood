@@ -11,7 +11,7 @@ gostermiyor. Bu figur, deneyde arazinin NEREDE ve NE KADAR degistirildigini
 belgeler -- ON-OFF fark alanlarinin (Fig. 12) dogru yorumlanmasi icin gerekli.
 
 Bulgular:
-  D01: %37.6 duzlestirilmis (39.09-42.07N, 31.14-37.07E),
+  D01: %37.6 duzlestirilmis (gecis dahil 39.35-42.10N, 31.15-36.86E),
        kara ortalamasi 1054 -> 503 m, disarida kalan daglar duruyor (max 2601 m)
   D02: %59.6 duzlestirilmis (40.23-42.08N, 32.63-36.18E),
        kara ortalamasi 938 -> 13 m, karanin tamami duz

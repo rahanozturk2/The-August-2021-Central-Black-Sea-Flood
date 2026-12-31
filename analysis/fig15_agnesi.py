@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-fig14_agnesi.py -- Figure 14: idealize 2D kuru Agnesi kosumunun w ve theta kesiti.
+fig15_agnesi.py -- Figure 15: idealize 2D kuru Agnesi kosumunun w ve theta kesiti.
 
 Fig. 11 (gercek vaka) ile ayni tasarim dili: w golgeli, izentroplar siyah,
 arazi kahverengi, akis soldan. Boylece iki figur zihinsel olarak ust uste
@@ -119,7 +119,7 @@ def main():
     cb.ax.tick_params(labelsize=BASE - 5)
 
     fig.tight_layout()
-    save(fig, "figure_14_agnesi")
+    save(fig, "figure_15_agnesi")
     plt.close(fig)
 
     print(f"  w max {w[iz,ix]:+.2f} @ {x[ix]-xc:+.0f} km from crest, {zc[iz]:.2f} km")

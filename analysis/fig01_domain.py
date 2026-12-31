@@ -57,7 +57,7 @@ DEG = "\u00b0"
 
 
 def load(dom):
-    # static fields shipped with the repo (extracted from wrfout, see 22_make_public_fields.py)
+    # static fields shipped with the repo (22_make_public_fields.py)
     nc = Dataset(os.path.join(DATA, f"wrf_static_{dom}.nc"))
     h = np.asarray(nc.variables["HGT"][0])
     la = np.asarray(nc.variables["XLAT"][0])
@@ -151,7 +151,7 @@ def main():
 
     axB.plot([XSEC_LON, XSEC_LON], [XSEC_S, XSEC_N], color="#111111", lw=4.2,
              ls=(0, (7, 3)), transform=proj, zorder=8,
-             label="Cross-section at 34.32" + DEG + "E (Figs. 2, 11, 14)")
+             label="Cross-section at 34.32" + DEG + "E (Figs. 2, 11, 15)")
     for yy in (XSEC_N, XSEC_S):
         axB.plot([XSEC_LON - 0.11, XSEC_LON + 0.11], [yy, yy], color="#111111",
                  lw=4.2, transform=proj, zorder=8)

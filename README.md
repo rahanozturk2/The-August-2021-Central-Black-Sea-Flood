@@ -2,36 +2,41 @@
 
 Analysis code, processed data and figures for the manuscript
 
-> Öztürk, R., [second author], Tan, E. — *Orographic Control on the Location of
-> Extreme Precipitation: The August 2021 Central Black Sea Flood* (in preparation,
-> Istanbul Technical University).
+> Öztürk, R., Türkmen, D., Tan, E., Kadıoğlu, M. — *Orographic Control on the
+> Location of Extreme Precipitation: The August 2021 Central Black Sea Flood*
+> (under review, Atmospheric Research).
+
+This is version 2.0 of the repository. It belongs to the second revision of the
+manuscript; figure, table and section numbers below are those of that version.
 
 Between 9 and 12 August 2021 an extreme precipitation event on the northern
 slopes of the Küre Mountains (Kastamonu–Sinop, Turkey) produced 457.5 mm at
 Bozkurt/Mamatlar and caused a catastrophic flood. The event was simulated with
-WRF v4.4.1 at 1 km, five microphysics schemes were tested, the terrain was
-removed in a Mountain-OFF experiment, and an idealized two-dimensional dry
-simulation with a fitted Agnesi hill was used to isolate the mechanical
-response of the flow.
+WRF v4.4.1 at 1 km, five microphysics schemes were tested, the regional terrain
+was flattened in a Mountain-OFF experiment, and an idealized two-dimensional
+dry simulation with a fitted Agnesi hill was used as a dry mechanical reference
+for the flow response.
 
 ## Repository layout
 
 ```
-analysis/         Python scripts that produce every figure and table of the paper
-  fig*.py           one script per figure (Fig. 1-14, S1, S2)
-  00-22_*.py        verification and extraction scripts (run against the raw WRF output)
+analysis/         Python scripts that produce the figures and tables of the paper
+  fig*.py           one script per figure
+  00-52_*.py        verification and diagnostic scripts (most read the raw WRF output)
+  revision2/        maxima, box volumes, centroids and event-period scores from the files of this repository
   cikofig.py        shared style (fonts, colour scales) and output helper
   paths.py          where the scripts look for data (see "Raw model output" below)
   notebooks/        original Jupyter notebooks used during the study
   legacy/           earlier stand-alone plotting scripts
 data/
-  processed/        fields extracted from the WRF output, corrected IMERG, statistics
+  processed/        fields and statistics extracted from the WRF output, corrected IMERG
   obs/              station products derived from the MGM rain-gauge records
 model/
   namelists/        WRF namelist.input of the control run and the microphysics runs
-  geo_em/           WPS static files of both domains
-  idealized_2d/     complete output of the idealized 2-D dry Agnesi-hill run
-figures/            the figures of the manuscript (PNG)
+  geo_em/, geo_em_mountain_off/   WPS static files with the original and the flattened terrain
+  make_mountain_off_terrain.py    script of the terrain modification
+  idealized_2d/     input sounding, namelist, hill code and complete output of the idealized 2-D dry run
+figures/            the figures of the manuscript (PNG); earlier versions in previous_versions/
 ```
 
 ## Reproducing the figures
@@ -42,32 +47,36 @@ cd analysis
 python fig10_froude.py        # -> ../figures/figure_10_froude.png
 ```
 
-Thirteen of the fifteen figures are built entirely from files in this
-repository:
+All figures except Figs. 3 and 4 are built entirely from files in this repository:
 
 | script | figure | input in the repository |
 |---|---|---|
-| `fig01_domain.py` | Fig. 1 domains and terrain | `data/processed/wrf_static_d0?.nc` |
+| `fig01_domain.py` | Fig. 1 domains and terrain | `wrf_static_d0?.nc` |
 | `fig02_agnesi.py` | Fig. 2 Agnesi fit along 34.32°E | `wrf_static_d02.nc` |
-| `fig04_satellite.py` | Fig. 4 satellite sequence | Meteologix screenshots (not redistributed, see below) |
-| `fig05_obs_precip.py` | Fig. 5 kriging of the gauges + IMERG | `data/obs/mgm_event_totals.csv`, `IMERG_LateRun_V07B_hourly_D02grid.nc` |
-| `fig06_taylor.py` | Fig. 6 Taylor diagrams | `taylor_per_station.json` |
-| `fig07_hyetograph.py` | Fig. 7 hyetograph | `fig7_series.json` |
-| `fig08_hydrometeors.py` | Fig. 8 hydrometeor profiles | raw wrfout (3-D fields) |
+| – | Fig. 3 synoptic maps | not included |
+| `fig04_satellite.py` | Fig. 4 satellite sequence | Meteologix screenshots (see "Observations") |
+| `fig05_obs_precip.py` | Fig. 5 kriging of the gauges and IMERG | `data/obs/mgm_event_totals.csv`, `IMERG_LateRun_V07B_hourly_D02grid.nc` |
+| `fig06_taylor_wdir.py` | Fig. 6 Taylor diagrams and wind-direction errors | `taylor_per_station.json`, `wind_dir_hist.json`, `wind_dir_stats.json` |
+| `fig07_hyetograph.py` | Fig. 7 hyetographs and positions of the maxima | `fig7_series.json`, `wrf_static_d02.nc` |
+| `fig08_box_series.py` | Fig. 8 hydrometeor paths around the maxima | `fig8_box9_all.json` |
 | `fig09_precip_wind.py` | Fig. 9 total precipitation and 10-m wind | `wrf_d02_surface_fields.nc` |
 | `fig10_froude.py` | Fig. 10 Froude number | `froude.json` |
-| `fig11_wcross.py` | Fig. 11 vertical velocity cross-section | `wcross.json` |
-| `fig12_onoff.py` | Fig. 12 Mountain-ON minus OFF | `onoff.json`, `wrf_static_d02.nc` |
-| `fig13_centroid.py` | Fig. 13 precipitation centroid | `centroid.json`, `wrf_static_d02.nc` |
-| `fig14_agnesi.py` | Fig. 14 idealized 2-D cross-section | `agnesi.json` |
+| `fig11_wcross.py` | Fig. 11 vertical-velocity cross-section | `wcross.json` |
+| `fig12_onoff.py` | Fig. 12 Mountain-ON minus Mountain-OFF | `onoff.json`, `wrf_static_d02.nc` |
+| `fig13_blocking.py` | Fig. 13 low-level flow in both runs | `hourly/wrf_d02_hourly_MP28*.nc` |
+| `fig14_redistribution.py` | Fig. 14 precipitation and vapour transport | `redistribution_extra.json`, `moisture_budget.json`, `ivt_mean_MP28_*.npz`, `hourly/` |
+| `fig15_agnesi.py` | Fig. 15 idealized 2-D cross-section | `agnesi.json` |
 | `fig_terrain_onoff.py` | Fig. S1 terrain of the two experiments | `wrf_static_d0?.nc` |
 | `figS2_cumulative.py` | Fig. S2 cumulative gauge curves | `data/obs/mgm_hourly_precip_high_impact_stations.csv` |
 
-The JSON caches in `data/processed/` were written by the numbered extraction
-scripts (`13_fig7_series.py` → `fig7_series.json`, `16_froude.py` →
-`froude.json`, `17_wcross.py` → `wcross.json`, `18_onoff.py` → `onoff.json`,
-`19_centroid.py` → `centroid.json`, `20_agnesi.py` → `agnesi.json`,
-`22_make_public_fields.py` → the `wrf_*.nc` files). Re-running those requires
+`fig13_centroid.py` and `fig08_hydrometeors.py` belong to earlier versions of
+the manuscript and are kept for reference.
+
+The derived fields in `data/processed/` were written by the numbered scripts,
+for example `16_froude.py` → `froude.json`, `17_wcross.py` → `wcross.json`,
+`18_onoff.py` → `onoff.json`, `20_agnesi.py` → `agnesi.json`,
+`23_fig8_box_series.py` → `fig8_box9_all.json`, `31_moisture_budget.py` →
+`moisture_budget.json` and `ivt_mean_*.npz`. Re-running most of them requires
 the raw WRF output.
 
 ## Raw model output
@@ -96,15 +105,16 @@ Scripts that need the full output expect it to be unpacked as
 and reads `<ROOT>` from the environment variable `BLACKSEA_ROOT`.
 
 The idealized 2-D run (WRF v4.6.1, dry, Agnesi hill h = 1655 m, a = 5.37 km,
-upstream sounding from the control run at 42.2°N, 34.3°E, 11 August 09:00 UTC)
-is small and is included in full as `model/idealized_2d/wrfout_d01_0001`.
+upstream sounding from the control run at 42.25°N, 34.32°E, 11 August 10:00 UTC)
+is small and is included in full, with its inputs, in `model/idealized_2d/`.
 
 ## Observations
 
 * **MGM rain gauges.** The hourly records of the Turkish State Meteorological
   Service are not redistributed. `data/obs/` contains only the products that
   appear in the paper: the event totals of the 66 stations of the merged
-  station set (Table 1, Fig. 5a) and the hourly precipitation of the seven
+  station set (Table 1, Fig. 5a; the five stations without a valid rain
+  record are flagged) and the hourly precipitation of the seven
   high-impact stations (Fig. 7, Fig. S2). See `data/obs/README.md`.
 * **GPM IMERG Late Run V07B.** `data/processed/IMERG_LateRun_V07B_hourly_D02grid.nc`
   is the half-hourly product regridded to the 1-km WRF grid and summed to
@@ -116,8 +126,9 @@ is small and is included in full as `model/idealized_2d/wrfout_d01_0001`.
   The original product is available from NASA GES DISC.
 * **ERA5** initial and boundary conditions are available from the Copernicus
   Climate Data Store.
-* **Satellite images (Fig. 4)** are screenshots from meteologix.com and are
-  not redistributed; the script that assembles the figure is included.
+* **Satellite images (Fig. 4)** are from Meteologix (https://meteologix.com).
+  The assembled figure is `figures/figure_04_satellite.png`; the twelve original
+  screenshots are not included.
 
 ## Model configuration
 
@@ -147,17 +158,44 @@ Changes made in response to the reviewers of the first submission:
 
 | item | scripts | output |
 |---|---|---|
-| Event maxima of all schemes now taken over land on the windward slopes (land points north of 41.7°N, 33.5–34.5°E); in the first submission four schemes took their maximum from an offshore grid point | `13_fig7_series.py` (changed) | `fig7_series.json` (previous version kept as `fig7_series_OLDBOX.json`), `figures/figure_07_hyetograph_rev1.png` |
-| Station-collocated comparison at Bozkurt/Mamatlar and Devrekani/Kuz | `24_station_collocated.py`, `fig07_station.py` | `station_collocated.json`, `figures/fig7_bozkurt.png`, `fig7_Devre.png` |
+| Event maxima of all schemes now taken over land on the windward slopes (land points north of 41.7°N, 33.5–34.5°E); in the first submission four schemes took their maximum from an offshore grid point | `13_fig7_series.py` (changed) | `fig7_series.json` (previous version kept as `fig7_series_OLDBOX.json`), `figures/previous_versions/figure_07_hyetograph_rev1.png` |
+| Station-collocated comparison at Bozkurt/Mamatlar and Devrekani/Kuz | `24_station_collocated.py`, `fig07_station.py` | `station_collocated.json`, `figures/previous_versions/fig7_bozkurt.png`, `fig7_Devre.png` |
 | Categorical scores on the native 0.1° IMERG grid (POD, FAR, POFD, frequency bias, standard TSS, contingency counts) and fractions skill score | `25_verif_scores.py` | `verif_scores.json` |
-| Hydrometeor structure of all five schemes, 9 km × 9 km box around each maximum (new Fig. 8) | `23_fig8_box_series.py`, `fig08_box_series.py` | `fig8_box9_all.json`, `figures/figure_08_rev1.png` |
+| Hydrometeor structure of all five schemes, 9 km × 9 km box around each maximum (new Fig. 8) | `23_fig8_box_series.py`, `fig08_box_series.py` | `fig8_box9_all.json`, `figures/previous_versions/figure_08_rev1.png` |
 | Sensitivity of the Froude number to the averaging depth and to the stability definition | `26_froude_sensitivity.py` | `froude_sensitivity.json` |
-| Low-level blocking diagnostics, Mountain-ON vs Mountain-OFF (new Fig. 13 and animations) | `27_blocking_frames.py`, `fig_blocking.py` | `blocking_series.json`, `figures/figure_blocking_rev1.png` |
+| Low-level blocking diagnostics, Mountain-ON vs Mountain-OFF (new Fig. 13 and animations) | `27_blocking_frames.py`, `fig13_blocking.py` | `blocking_series.json`, `figures/figure_13_blocking.png` |
 | Hourly surface fields of all runs | `28_make_public_hourly.py` | `data/processed/hourly/` |
 | Namelists of MP9 and Mountain-OFF added; `model/geo_em/` corrected (see `model/README.md`) | – | `model/namelists/`, `model/geo_em/`, `model/geo_em_mountain_off/` |
 
 The numbered scripts 23–28 read the raw WRF output; the `fig*.py` scripts run
 from the files in `data/processed/`.
+
+## Revision 2 (version 2.0, December 2026)
+
+| item | scripts | output |
+|---|---|---|
+| Rain gauges: five stations recorded no precipitation at any hour although their neighbours measured 49–167 mm; they are excluded from Fig. 5a and its cross-validation | `51_gauge_quality.py`, `52_gauge61_stats.py`, `fig05_obs_precip.py` | `gauge61_stats.json`, column `valid_precip` in `data/obs/mgm_event_totals.csv` |
+| Wind-direction verification (Fig. 6d) | `34_wind_dir.py` | `wind_dir_stats.json`, `wind_dir_hist.json` |
+| Correlations of the two precipitation episodes | `35_episode_r.py` | `episode_r.json` |
+| Stability and Froude number: moist stability, sea area, single layers, parcels (Section 4.2) | `36_froude_moist.py`, `37_froude_area.py`, `49_bulk_n2_parcels.py`, `50_parcel_on_off.py` | `froude_moist.json`, `froude_area.json`, `bulk_n2_parcels.json`, `parcel_on_off.json` |
+| Precipitation volumes and centroids (Section 4.3, Table S4) | `29_redistribution.py`, `30_redistribution_extra.py`, `38_box_precip.py`, `39_centroid_box.py`, `41_sea_box_imerg.py`, `45_obs_centroid.py`, `revision2/30_maxima_collocated_volumes_centroids.py` | `redistribution*.json`, `box_precip.json`, `centroid_box.json`, `sea_box_imerg.json`, `obs_centroid.json` |
+| Water-vapour transport and water budgets (Fig. 14, Table S7) | `31_moisture_budget.py`, `44_landbox_budget.py` | `moisture_budget.json`, `ivt_mean_MP28_*.npz`, `landbox_budget.json` |
+| Event-period scores (Table S1) and block resampling of the TSS (Table S8) | `revision2/31_verification_thresholds_event.py`, `43_tss_bootstrap.py` | `tss_bootstrap.json` |
+| Aerosol fields of MP28 in both terrain runs (Table S5) | `48_aerosol_on_off.py` | `aerosol_on_off.json` |
+| Initial adjustment, vertical-velocity pattern, extremes over land and sea | `40_init_adjustment.py`, `46_dw_dipole.py`, `47_rhetoric_checks.py` | `init_adjustment.json`, `rhetoric_checks.json` |
+| Terrain modification as a stand-alone script | `model/make_mountain_off_terrain.py` | `model/geo_em_mountain_off/` |
+| Inputs of the idealized run | – | `model/idealized_2d/` |
+
+Corrections to the documentation: the sounding of the idealized run was taken
+at 10:00 UTC (not 09:00 UTC), and the limits of the flattened area were given
+incorrectly (see `model/README.md`). The model runs did not change.
+
+The scripts in `analysis/revision2/` read only files of this repository:
+
+```
+python analysis/revision2/30_maxima_collocated_volumes_centroids.py .
+python analysis/revision2/31_verification_thresholds_event.py .
+```
 
 ## Requirements
 

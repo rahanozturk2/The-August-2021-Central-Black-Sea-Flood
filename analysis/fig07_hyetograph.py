@@ -24,6 +24,7 @@ ZAMAN KONVANSIYONU (kritik):
   ileri yazilmis (bkz. out/CORRECTIONS_for_manuscript.md).
 """
 import os
+from paths import DATA
 import sys
 import json
 
@@ -36,7 +37,6 @@ import matplotlib.dates as mdates
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cikofig import use_style, save, BASE
-from paths import DATA
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(DATA, "fig7_series.json")
@@ -95,8 +95,8 @@ def main():
     ax.annotate(f"MP28 peak  {mp['peak']:.1f} mm h$^{{-1}}$\n"
                 f"{pt.strftime('%d %b')}, {pt.strftime('%H:%M')}–{nxt} UTC",
                 xy=(pt + HALF, mp["peak"]),
-                xytext=(pd.Timestamp("2021-08-10 04:40"), 64),
-                fontsize=BASE - 4, fontweight="bold", ha="center", zorder=9,
+                xytext=(pd.Timestamp("2021-08-11 18:30"), 66),
+                fontsize=BASE - 2, fontweight="bold", ha="center", zorder=9,
                 bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#D55E00",
                           lw=2.0, alpha=0.96),
                 arrowprops=dict(arrowstyle="-|>", lw=2.2, color="#D55E00",
@@ -106,8 +106,8 @@ def main():
                 f"{dt_[i].strftime('%d %b')}, "
                 f"{dt_[i].strftime('%H:%M')}–{onx} UTC",
                 xy=(dt_[i] + Q3, dv[i]),
-                xytext=(pd.Timestamp("2021-08-11 18:10"), 44),
-                fontsize=BASE - 4, fontweight="bold", ha="center", zorder=9,
+                xytext=(pd.Timestamp("2021-08-11 18:30"), 42),
+                fontsize=BASE - 2, fontweight="bold", ha="center", zorder=9,
                 bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#333333",
                           lw=2.0, alpha=0.96),
                 arrowprops=dict(arrowstyle="-|>", lw=2.2, color="#333333",
@@ -120,14 +120,40 @@ def main():
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b\n%H:%M"))
     ax.xaxis.set_major_locator(mdates.HourLocator(interval=6))
     ax.xaxis.set_minor_locator(mdates.HourLocator(interval=1))
-    ax.tick_params(axis="x", labelsize=BASE - 4)
+    ax.tick_params(axis="both", labelsize=BASE - 2)
     ax.grid(True, ls=":", alpha=0.45)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.145), ncol=4,
-              fontsize=BASE - 6, framealpha=0.96, columnspacing=1.4,
-              handletextpad=0.6)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=4,
+              fontsize=BASE - 2, framealpha=0.96, columnspacing=1.2,
+              handletextpad=0.5)
+    ax.text(0.006, 0.975, "(a)", transform=ax.transAxes, fontsize=BASE, fontweight="bold", va="top")
 
-    fig.subplots_adjust(left=0.062, right=0.985, top=0.965, bottom=0.255)
-    save(fig, "figure_07_hyetograph_rev1")
+    # (b) konum haritasi: gozlem istasyonlari ve her semanin maksimum noktasi
+    from netCDF4 import Dataset
+    from cikofig import TERRAIN_CMAP, TERRAIN_NORM
+    nc = Dataset(os.path.join(DATA, "wrf_static_d02.nc"))
+    LA = np.asarray(nc["XLAT"][0]); LO = np.asarray(nc["XLONG"][0])
+    HG = np.asarray(nc["HGT"][0]); LMk = np.asarray(nc["LANDMASK"][0]); nc.close()
+    ins = ax.inset_axes([0.05, 0.30, 0.255, 0.62])
+    ins.set_facecolor("#CFE4F2")
+    ins.contourf(LO, LA, np.where(LMk > 0.5, HG, np.nan), levels=TERRAIN_NORM.boundaries,
+                 cmap=TERRAIN_CMAP, norm=TERRAIN_NORM, alpha=0.8)
+    ins.contour(LO, LA, LMk, [0.5], colors="k", linewidths=1.2)
+    for lab, (la, lo), col in (("Bozkurt", (41.7947, 34.1275), "#8A8A8A"), ("Devrekani", (41.7728, 34.0442), "#C8C8C8")):
+        ins.plot(lo, la, "s", ms=15, mfc=col, mec="k", mew=1.6, zorder=5)
+    for name, st in STYLE.items():
+        a = D[name]["A"]
+        ins.plot(a["lon"], a["lat"], "*", ms=26 if name == CONTROL else 20, mfc=st["color"], mec="k",
+                 mew=1.2, zorder=7 if name == CONTROL else 6)
+    ins.set_xlim(33.85, 34.55); ins.set_ylim(41.62, 41.98)
+    ins.set_aspect(1 / np.cos(np.radians(41.8)))
+    ins.set_xticks([34.0, 34.4]); ins.set_yticks([41.7, 41.9])
+    ins.set_xticklabels(["34.0°E", "34.4°E"]); ins.set_yticklabels(["41.7°N", "41.9°N"])
+    ins.tick_params(labelsize=BASE - 2); ins.yaxis.tick_right()
+    ins.text(0.03, 0.96, "(b)", transform=ins.transAxes, fontsize=BASE, fontweight="bold", va="top",
+             bbox=dict(boxstyle="round,pad=0.15", fc="w", ec="none", alpha=0.85))
+
+    fig.subplots_adjust(left=0.062, right=0.985, top=0.975, bottom=0.27)
+    save(fig, "figure_07_hyetograph")
     plt.close(fig)
 
     print(f"  {'sema':32s} {'pik (mm/h)':>11s}  zaman (sol kenar)")

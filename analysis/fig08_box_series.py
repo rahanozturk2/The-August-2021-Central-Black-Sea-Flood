@@ -10,6 +10,7 @@ MP6, MP8, MP10 sabit deger kullaniyor (WRF v4.4.1 kaynak kodu: WSM6 xncr = 300,
 Thompson Nt_c = 100, Morrison ndcnst = 250 cm-3).
 """
 import os, sys, json
+from paths import DATA
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -19,7 +20,6 @@ import matplotlib.dates as mdates
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cikofig import use_style, save, BASE, SCHEMES
-from paths import DATA
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(DATA, "fig8_box9_all.json"), encoding="utf-8"))
@@ -47,12 +47,12 @@ def series(k, key):
 
 def main():
     use_style()
-    fig, axs = plt.subplots(5, 1, figsize=(17, 23), sharex=True,
-                            gridspec_kw=dict(height_ratios=[1.25, 1, 1, 1, 0.9]))
+    fig, axs = plt.subplots(5, 1, figsize=(16, 15.5), sharex=True,
+                            gridspec_kw=dict(height_ratios=[1.15, 1, 1, 1, 0.85]))
     order = ["MP6", "MP8", "MP9", "MP10", "MP28"]
     for k in order:
         t, v = series(k, "rain")
-        axs[0].plot(t + HALF, v, label=LABEL[k], **sty(k))
+        axs[0].plot(t + HALF, v, label=k, **sty(k))
     axs[0].set_ylabel("Precipitation\n(mm h$^{-1}$)")
 
     for ax, keys, lab in ((axs[1], ("QCLOUD",), "Cloud water\n(kg m$^{-2}$)"),
@@ -71,26 +71,31 @@ def main():
     for k, val in FIXED_NC.items():
         s = sty(k)
         axs[4].axhline(val, color=s["color"], ls=":", lw=2.6)
-        axs[4].text(XLIM[1] - pd.Timedelta(minutes=20), val + 6, f"{k} fixed {val:.0f}",
-                    color=s["color"], ha="right", va="bottom", fontsize=BASE - 6, fontweight="bold")
+        axs[4].text(XLIM[1] - pd.Timedelta(minutes=20), val + 6 if val > 100 else val - 8, f"{k} fixed {val:.0f}",
+                    color=s["color"], ha="right", va="bottom" if val > 100 else "top", fontsize=BASE - 2, fontweight="bold")
     axs[4].set_ylabel("Cloud droplet\nnumber (cm$^{-3}$)")
-    axs[4].set_ylim(0, 340)
+    axs[4].set_ylim(0, 370)
 
     for i, ax in enumerate(axs):
         for a, b in EPIS:
             ax.axvspan(pd.Timestamp(a), pd.Timestamp(b), color="0.88", alpha=0.6, zorder=0)
         ax.grid(True, ls=":", alpha=0.5)
-        ax.set_ylim(bottom=0)
+        if ax is not axs[0] and ax is not axs[4]:
+            ax.set_ylim(bottom=0)
         ax.text(0.008, 0.93, f"({'abcde'[i]})", transform=ax.transAxes, fontsize=BASE,
                 fontweight="bold", va="top", ha="left",
                 bbox=dict(boxstyle="round,pad=0.15", fc="w", ec="none", alpha=0.85))
-    top = axs[0].get_ylim()[1]
+    axs[0].set_ylim(0, 60); top = 60
     axs[0].text(pd.Timestamp("2021-08-10 19:00"), top * 0.97, "episode 1", ha="center", va="top",
-                fontsize=BASE - 4, style="italic")
+                fontsize=BASE - 2, style="italic")
     axs[0].text(pd.Timestamp("2021-08-11 08:00"), top * 0.97, "episode 2", ha="center", va="top",
-                fontsize=BASE - 4, style="italic")
-    axs[0].legend(loc="upper center", bbox_to_anchor=(0.5, 1.30), ncol=3, fontsize=BASE - 5,
-                  framealpha=0.95)
+                fontsize=BASE - 2, style="italic")
+    hl = axs[0].get_legend_handles_labels()
+    axs[2].legend(*hl, loc="upper center", ncol=2, fontsize=BASE - 2, framealpha=0.95,
+                  columnspacing=1.0, handlelength=1.8)
+    for ax in axs:
+        ax.tick_params(labelsize=BASE - 2)
+        ax.yaxis.label.set_size(BASE)
 
     axs[-1].set_xlim(*XLIM)
     axs[-1].xaxis.set_major_formatter(mdates.DateFormatter("%d %b\n%H:%M"))
@@ -98,8 +103,8 @@ def main():
     axs[-1].xaxis.set_minor_locator(mdates.HourLocator(interval=1))
     axs[-1].set_xlabel("Time (UTC)")
     fig.align_ylabels(axs)
-    fig.subplots_adjust(left=0.13, right=0.98, top=0.945, bottom=0.06, hspace=0.08)
-    save(fig, "figure_08_rev1")
+    fig.subplots_adjust(left=0.13, right=0.98, top=0.985, bottom=0.08, hspace=0.08)
+    save(fig, "figure_08_box_series")
     plt.close(fig)
     print("ok")
 

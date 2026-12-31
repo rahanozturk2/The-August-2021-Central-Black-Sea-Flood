@@ -21,6 +21,13 @@ every station). Used for Table 1 and the kriging map of Fig. 5a.
 | `elev_m` | station elevation, m |
 | `n_hours` | number of hourly records in the window |
 | `tot` | event total, mm |
+| `valid_precip` | 1: used in Fig. 5a; 0: excluded |
+
+Five stations recorded no precipitation at any hour, although the gauges
+1–19 km from them measured 49–167 mm: Cide Kuzey Mendirek Feneri, İnebolu Kuzey
+Mendirek Feneri, Sinop İnceburun Fener, Gerze Köşkburnu Feneri and Ilgaz
+Toprak. Their totals are listed as zero with `valid_precip = 0` and are not
+used (61 valid rain gauges).
 
 The station with the second-highest total is listed by MGM as
 "DEVRAKANİ/KUZ KÖYÜ" (station 19030, 41.7728°N 34.0442°E, 1431 m); the

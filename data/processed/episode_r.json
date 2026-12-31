@@ -1,0 +1,119 @@
+{
+ "E1 (10 Aug)": {
+  "obs_Bozkurt": 121.69999999999999,
+  "obs_Devrekani": 93.4,
+  "MP6": {
+   "total": 225.5909390449524,
+   "r_Bozkurt": 0.5742424714951172,
+   "n_Bozkurt": 24,
+   "r_Devrekani": 0.4246675059301416,
+   "n_Devrekani": 24
+  },
+  "MP8": {
+   "total": 145.19699656963348,
+   "r_Bozkurt": 0.6425713478991152,
+   "n_Bozkurt": 24,
+   "r_Devrekani": 0.5177576722143165,
+   "n_Devrekani": 24
+  },
+  "MP9": {
+   "total": 98.98078274726868,
+   "r_Bozkurt": 0.7905624052102801,
+   "n_Bozkurt": 24,
+   "r_Devrekani": 0.5769993744932702,
+   "n_Devrekani": 24
+  },
+  "MP10": {
+   "total": 101.17875218391418,
+   "r_Bozkurt": 0.684630269427285,
+   "n_Bozkurt": 24,
+   "r_Devrekani": 0.4484278153529198,
+   "n_Devrekani": 24
+  },
+  "MP28": {
+   "total": 207.7548861503601,
+   "r_Bozkurt": 0.8077505622061323,
+   "n_Bozkurt": 24,
+   "r_Devrekani": 0.592247593129083,
+   "n_Devrekani": 24
+  }
+ },
+ "E2 (11-12 Aug)": {
+  "obs_Bozkurt": 333.0,
+  "obs_Devrekani": 295.8,
+  "MP6": {
+   "total": 158.47804260253906,
+   "r_Bozkurt": 0.7426321396786103,
+   "n_Bozkurt": 48,
+   "r_Devrekani": 0.8997782537781628,
+   "n_Devrekani": 48
+  },
+  "MP8": {
+   "total": 256.84300231933594,
+   "r_Bozkurt": 0.6730137825239266,
+   "n_Bozkurt": 48,
+   "r_Devrekani": 0.8464872761733663,
+   "n_Devrekani": 48
+  },
+  "MP9": {
+   "total": 209.75782775878906,
+   "r_Bozkurt": 0.7218626830228284,
+   "n_Bozkurt": 48,
+   "r_Devrekani": 0.8777071946921753,
+   "n_Devrekani": 48
+  },
+  "MP10": {
+   "total": 251.42254638671875,
+   "r_Bozkurt": 0.6120143095420864,
+   "n_Bozkurt": 48,
+   "r_Devrekani": 0.7144230102932652,
+   "n_Devrekani": 48
+  },
+  "MP28": {
+   "total": 293.4911651611328,
+   "r_Bozkurt": 0.5516790672657571,
+   "n_Bozkurt": 48,
+   "r_Devrekani": 0.7904177099954363,
+   "n_Devrekani": 48
+  }
+ },
+ "Table 2 (10 Aug 12 - 11 Aug 18)": {
+  "obs_Bozkurt": 420.7,
+  "obs_Devrekani": 353.1,
+  "MP6": {
+   "total": 376.6256628036499,
+   "r_Bozkurt": 0.3934914409903787,
+   "n_Bozkurt": 30,
+   "r_Devrekani": 0.4424363805826658,
+   "n_Devrekani": 30
+  },
+  "MP8": {
+   "total": 399.53505527973175,
+   "r_Bozkurt": 0.5797728735229325,
+   "n_Bozkurt": 30,
+   "r_Devrekani": 0.7436777598452704,
+   "n_Devrekani": 30
+  },
+  "MP9": {
+   "total": 307.38380694389343,
+   "r_Bozkurt": 0.674685771472137,
+   "n_Bozkurt": 30,
+   "r_Devrekani": 0.8111556787036862,
+   "n_Devrekani": 30
+  },
+  "MP10": {
+   "total": 342.300635099411,
+   "r_Bozkurt": 0.5256534374883167,
+   "n_Bozkurt": 30,
+   "r_Devrekani": 0.6108509625574539,
+   "n_Devrekani": 30
+  },
+  "MP28": {
+   "total": 493.5415093898773,
+   "r_Bozkurt": 0.4666123198395236,
+   "n_Bozkurt": 30,
+   "r_Devrekani": 0.6361594767105984,
+   "n_Devrekani": 30
+  }
+ }
+}

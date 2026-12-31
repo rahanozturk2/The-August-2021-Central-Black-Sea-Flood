@@ -1,0 +1,47 @@
+{
+ "tum kara|ON": [
+  41.428,
+  34.637,
+  1.941
+ ],
+ "tum kara|OFF": [
+  40.901,
+  35.003,
+  2.304
+ ],
+ "tum kara|IMERG": [
+  41.462,
+  34.046,
+  2.725
+ ],
+ "kara kutusu|ON": [
+  41.639,
+  34.442,
+  1.267
+ ],
+ "kara kutusu|OFF": [
+  41.422,
+  34.602,
+  0.565
+ ],
+ "kara kutusu|IMERG": [
+  41.595,
+  34.083,
+  2.087
+ ],
+ "kara, kenardan 25 nokta iceride|ON": [
+  41.495,
+  34.624,
+  1.658
+ ],
+ "kara, kenardan 25 nokta iceride|OFF": [
+  41.083,
+  34.845,
+  1.448
+ ],
+ "kara, kenardan 25 nokta iceride|IMERG": [
+  41.495,
+  34.115,
+  2.452
+ ]
+}

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-fig_blocking.py -- Rev1 yeni figur: bloklama izleri, Mountain-ON vs Mountain-OFF,
+fig13_blocking.py -- Rev1 yeni figur: bloklama izleri, Mountain-ON vs Mountain-OFF,
 11 Agustos 2021 09:00 UTC (yagis: 09-10 UTC).
 
 (a) ON  10 m ruzgar + yagis      (b) OFF ayni
@@ -22,11 +22,19 @@ spec = importlib.util.spec_from_file_location("bf", os.path.join(HERE, "27_block
 bf = importlib.util.module_from_spec(spec); spec.loader.exec_module(bf)
 
 T = "2021-08-11_09:00:00"
+# without the raw wrfout files, the hourly surface fields of this repository are used
+from paths import DATA
+PUBLIC = {k: os.path.join(DATA, "hourly", f"wrf_d02_hourly_{n}.nc") for k, n in (("ON", "MP28"), ("OFF", "MP28_mountain_off"))}
+RAW = bool(bf.index(bf.RUNS["ON"]))
 EXT = (32.8, 36.2, 41.2, 42.8)
 BAND = (34.0, 34.6)
 
 
 def get(k):
+    if not RAW:
+        h = int((np.datetime64(T.replace("_", "T")) - np.datetime64("2021-08-09T00:00:00")) / np.timedelta64(1, "h"))
+        with Dataset(PUBLIC[k]) as d:
+            return tuple(np.asarray(d[v][h], dtype=float) for v in ("U10", "V10", "SLP", "PRECIP_1H"))
     ix = bf.index(bf.RUNS[k])
     pos = [i for i, (t, _, _) in enumerate(ix) if t == T][0]
     _, f, kk = ix[pos]; _, fn, kn = ix[pos + 1]
@@ -35,9 +43,8 @@ def get(k):
 
 def main():
     use_style()
-    nc = Dataset(bf.index(bf.RUNS["ON"])[0][1])
-    LAT = np.asarray(nc["XLAT"][0]); LON = np.asarray(nc["XLONG"][0])
-    HGT = np.asarray(nc["HGT"][0]); LM = np.asarray(nc["LANDMASK"][0]); nc.close()
+    nc = Dataset(bf.index(bf.RUNS["ON"])[0][1] if RAW else PUBLIC["ON"])
+    LAT, LON, HGT, LM = (np.asarray(nc[v][0] if RAW else nc[v][:]) for v in ("XLAT", "XLONG", "HGT", "LANDMASK")); nc.close()
     F = {k: get(k) for k in ("ON", "OFF")}
 
     fig = plt.figure(figsize=(22, 17))
@@ -97,7 +104,7 @@ def main():
     ax.legend(fontsize=BASE - 6, loc="upper left", ncol=2, framealpha=0.95)
     ax.grid(True, ls=":", alpha=0.5)
     fig.suptitle("11 August 2021, 09:00 UTC (precipitation 09:00–10:00 UTC)", fontsize=BASE, y=0.94)
-    save(fig, "figure_blocking_rev1")
+    save(fig, "figure_13_blocking")
     plt.close(fig)
     print("ok")
 

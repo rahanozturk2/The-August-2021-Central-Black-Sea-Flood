@@ -5,3 +5,8 @@ __pycache__/
 wrfout_d0[12]_2021*
 *.h5
 *.HDF5
+# contain MGM station data, not redistributed
+data/processed/wind_dir_pairs.csv
+data/processed/gauge_quality.json
+data/processed/_imn.npz
+figures/demo_*.png

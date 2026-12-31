@@ -1,0 +1,228 @@
+{
+ "phase": [
+  "2021-08-10 12:00:00",
+  "2021-08-11 14:00:00"
+ ],
+ "bands": {
+  "coast >=41.8N": [
+   41.8,
+   90
+  ],
+  "ridge 41.6-41.8N": [
+   41.6,
+   41.8
+  ],
+  "transition 41.2-41.6N": [
+   41.2,
+   41.6
+  ],
+  "interior <41.2N": [
+   -90,
+   41.2
+  ]
+ },
+ "MP6 ON": {
+  "n_hours": 27,
+  "land_volume_unweighted": 2.15410275,
+  "band_frac_unweighted": {
+   "coast >=41.8N": 0.1950821578502655,
+   "ridge 41.6-41.8N": 0.23756077885627747,
+   "transition 41.2-41.6N": 0.2931068241596222,
+   "interior <41.2N": 0.2742502987384796
+  },
+  "land_volume_area_weighted": 2.1524259999999997,
+  "band_frac_area_weighted": {
+   "coast >=41.8N": 0.19516527652740479,
+   "ridge 41.6-41.8N": 0.2376326024532318,
+   "transition 41.2-41.6N": 0.2931247055530548,
+   "interior <41.2N": 0.2740774154663086
+  },
+  "centroid_hourly_mean": [
+   41.580142974853516,
+   34.84925842285156
+  ],
+  "n_hourly_centroids": 27,
+  "centroid_accumulated_all_land": [
+   41.41413497924805,
+   34.781524658203125
+  ],
+  "centroid_accumulated_acc>=50mm": [
+   41.60149002075195,
+   34.88261413574219
+  ]
+ },
+ "MP8 ON": {
+  "n_hours": 27,
+  "land_volume_unweighted": 1.94233975,
+  "band_frac_unweighted": {
+   "coast >=41.8N": 0.18955622613430023,
+   "ridge 41.6-41.8N": 0.2216084748506546,
+   "transition 41.2-41.6N": 0.3084360659122467,
+   "interior <41.2N": 0.28039926290512085
+  },
+  "land_volume_area_weighted": 1.94081,
+  "band_frac_area_weighted": {
+   "coast >=41.8N": 0.18963968753814697,
+   "ridge 41.6-41.8N": 0.22167721390724182,
+   "transition 41.2-41.6N": 0.3084569573402405,
+   "interior <41.2N": 0.2802261710166931
+  },
+  "centroid_hourly_mean": [
+   41.60934066772461,
+   34.84049606323242
+  ],
+  "n_hourly_centroids": 27,
+  "centroid_accumulated_all_land": [
+   41.40444564819336,
+   34.79643249511719
+  ],
+  "centroid_accumulated_acc>=50mm": [
+   41.625221252441406,
+   34.87253189086914
+  ]
+ },
+ "MP9 ON": {
+  "n_hours": 27,
+  "land_volume_unweighted": 2.4049725,
+  "band_frac_unweighted": {
+   "coast >=41.8N": 0.14431129395961761,
+   "ridge 41.6-41.8N": 0.19993557035923004,
+   "transition 41.2-41.6N": 0.32857653498649597,
+   "interior <41.2N": 0.32717669010162354
+  },
+  "land_volume_area_weighted": 2.402916,
+  "band_frac_area_weighted": {
+   "coast >=41.8N": 0.14438402652740479,
+   "ridge 41.6-41.8N": 0.2000109702348709,
+   "transition 41.2-41.6N": 0.32861942052841187,
+   "interior <41.2N": 0.326985627412796
+  },
+  "centroid_hourly_mean": [
+   41.50992965698242,
+   35.00278854370117
+  ],
+  "n_hourly_centroids": 27,
+  "centroid_accumulated_all_land": [
+   41.33736801147461,
+   34.97978210449219
+  ],
+  "centroid_accumulated_acc>=50mm": [
+   41.442745208740234,
+   35.144107818603516
+  ]
+ },
+ "MP10 ON": {
+  "n_hours": 27,
+  "land_volume_unweighted": 2.0760268749999997,
+  "band_frac_unweighted": {
+   "coast >=41.8N": 0.17923018336296082,
+   "ridge 41.6-41.8N": 0.2561030685901642,
+   "transition 41.2-41.6N": 0.30862078070640564,
+   "interior <41.2N": 0.25604596734046936
+  },
+  "land_volume_area_weighted": 2.0744504999999998,
+  "band_frac_area_weighted": {
+   "coast >=41.8N": 0.17930404841899872,
+   "ridge 41.6-41.8N": 0.25617557764053345,
+   "transition 41.2-41.6N": 0.3086336553096771,
+   "interior <41.2N": 0.2558867037296295
+  },
+  "centroid_hourly_mean": [
+   41.60485076904297,
+   34.74055480957031
+  ],
+  "n_hourly_centroids": 27,
+  "centroid_accumulated_all_land": [
+   41.42989730834961,
+   34.732688903808594
+  ],
+  "centroid_accumulated_acc>=50mm": [
+   41.617671966552734,
+   34.79916763305664
+  ]
+ },
+ "MP28 ON": {
+  "n_hours": 27,
+  "land_volume_unweighted": 1.9410014999999998,
+  "band_frac_unweighted": {
+   "coast >=41.8N": 0.21021638810634613,
+   "ridge 41.6-41.8N": 0.25290998816490173,
+   "transition 41.2-41.6N": 0.26528018712997437,
+   "interior <41.2N": 0.2715934216976166
+  },
+  "land_volume_area_weighted": 1.939512875,
+  "band_frac_area_weighted": {
+   "coast >=41.8N": 0.21030393242835999,
+   "ridge 41.6-41.8N": 0.2529844045639038,
+   "transition 41.2-41.6N": 0.2652931809425354,
+   "interior <41.2N": 0.27141842246055603
+  },
+  "centroid_hourly_mean": [
+   41.64247131347656,
+   34.615272521972656
+  ],
+  "n_hourly_centroids": 27,
+  "centroid_accumulated_all_land": [
+   41.42816925048828,
+   34.63702392578125
+  ],
+  "centroid_accumulated_acc>=50mm": [
+   41.67454528808594,
+   34.617820739746094
+  ]
+ },
+ "MP28 OFF": {
+  "n_hours": 27,
+  "land_volume_unweighted": 2.3042395,
+  "band_frac_unweighted": {
+   "coast >=41.8N": 0.027982166036963463,
+   "ridge 41.6-41.8N": 0.053069278597831726,
+   "transition 41.2-41.6N": 0.1910642832517624,
+   "interior <41.2N": 0.7278842329978943
+  },
+  "land_volume_area_weighted": 2.3011595,
+  "band_frac_area_weighted": {
+   "coast >=41.8N": 0.028009722009301186,
+   "ridge 41.6-41.8N": 0.05311421677470207,
+   "transition 41.2-41.6N": 0.19117571413516998,
+   "interior <41.2N": 0.7277002930641174
+  },
+  "centroid_hourly_mean": [
+   40.91034698486328,
+   35.026397705078125
+  ],
+  "n_hourly_centroids": 27,
+  "centroid_accumulated_all_land": [
+   40.900516510009766,
+   35.00337600708008
+  ],
+  "centroid_accumulated_acc>=50mm": [
+   40.827030181884766,
+   35.17999267578125
+  ]
+ },
+ "comparison": {
+  "centroid_hourly_mean": {
+   "MP28_ON_vs_OFF_km": 88.3573536297803,
+   "MP28_ON_vs_OFF_lat_km": 81.40490409851074,
+   "ON_spread_lat_km": 14.737306785583495,
+   "ON_mean_vs_OFF_lat_km": 75.49802017974885
+  },
+  "centroid_accumulated_all_land": {
+   "MP28_ON_vs_OFF_km": 66.20077829188055,
+   "MP28_ON_vs_OFF_lat_km": 58.66970821380615,
+   "ON_spread_lat_km": 10.28833251953125,
+   "ON_mean_vs_OFF_lat_km": 55.849239219665684
+  },
+  "centroid_accumulated_acc>=50mm": {
+   "MP28_ON_vs_OFF_km": 105.30354964326538,
+   "MP28_ON_vs_OFF_lat_km": 94.2352046585083,
+   "ON_spread_lat_km": 25.77385082244873,
+   "ON_mean_vs_OFF_lat_km": 85.09421463012696
+  },
+  "land_volume_ratio_OFF_ON": {
+   "unweighted": 1.1871394741322974,
+   "area_weighted": 1.1864626059778025
+  }
+ }
+}
