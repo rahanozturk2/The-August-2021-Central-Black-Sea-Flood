@@ -100,7 +100,7 @@ def main():
     ax.set_ylim(-2, 14)
     ax.set_xlabel("Latitude (°N)   (flow from left to right)")
     ax.set_ylabel("10-m wind (m s$^{-1}$)")
-    ax.set_title(f"(d) 10-m wind averaged over {BAND[0]}–{BAND[1]}°E", fontsize=BASE - 2, loc="left")
+    ax.set_title(f"(d) 10-m wind averaged over {BAND[0]:.2f}°E–{BAND[1]:.2f}°E", fontsize=BASE - 2, loc="left")
     ax.legend(fontsize=BASE - 6, loc="upper left", ncol=2, framealpha=0.95)
     ax.grid(True, ls=":", alpha=0.5)
     fig.suptitle("11 August 2021, 09:00 UTC (precipitation 09:00–10:00 UTC)", fontsize=BASE, y=0.94)

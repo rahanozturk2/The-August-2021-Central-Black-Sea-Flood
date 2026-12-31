@@ -141,7 +141,7 @@ def main():
 
     ax.set_xlim(0, XMAX)
     ax.set_ylim(0, 2400)
-    ax.set_xlabel("Distance southward from 42.2551" + DEG + "N along 34.32" + DEG
+    ax.set_xlabel("Distance southward from 42.26" + DEG + "N along 34.32" + DEG
                   + "E (km)", fontsize=BASE)
     ax.set_ylabel("Terrain elevation (m)", fontsize=BASE)
     ax.grid(True, linestyle=":", alpha=0.45)

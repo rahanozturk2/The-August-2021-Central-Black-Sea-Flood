@@ -104,7 +104,7 @@ def main():
     sec = ax.secondary_xaxis("top",
                              functions=(lambda x: (LAT0 - x) * KM_PER_DEG,
                                         lambda d: LAT0 - d / KM_PER_DEG))
-    sec.set_xlabel("Distance southward from 42.2551" + DEG + "N (km)  "
+    sec.set_xlabel("Distance southward from 42.26" + DEG + "N (km)  "
                    "— same axis as Fig. 2", fontsize=BASE - 2, labelpad=10)
     sec.tick_params(labelsize=BASE - 5)
 
