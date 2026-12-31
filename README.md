@@ -83,8 +83,8 @@ the raw WRF output.
 ## Raw model output
 
 The six WRF runs (five microphysics schemes plus Mountain-OFF, two domains,
-hourly output for 9–13 August 2021) amount to about 85 GB and do not fit on
-GitHub. They are available from the corresponding author on request.
+output every hour in D02 and every 3 h in D01, 9–13 August 2021) amount to
+about 85 GB and do not fit on GitHub. They are available from the corresponding author on request.
 
 For every run, the hourly surface fields of the inner domain are included in
 `data/processed/hourly/wrf_d02_hourly_<RUN>.nc` (about 40 MB each; RUN = MP6,
