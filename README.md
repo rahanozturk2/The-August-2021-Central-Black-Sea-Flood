@@ -36,7 +36,8 @@ model/
   geo_em/, geo_em_mountain_off/   WPS static files with the original and the flattened terrain
   make_mountain_off_terrain.py    script of the terrain modification
   idealized_2d/     input sounding, namelist, hill code and complete output of the idealized 2-D dry run
-figures/            the figures of the manuscript (PNG); earlier versions in previous_versions/
+figures/            all figures of the manuscript and the supplement (PNG); earlier versions in
+                    previous_versions/, figures of the first response letter in response_revision1/
 ```
 
 ## Reproducing the figures
@@ -53,7 +54,7 @@ All figures except Figs. 3 and 4 are built entirely from files in this repositor
 |---|---|---|
 | `fig01_domain.py` | Fig. 1 domains and terrain | `wrf_static_d0?.nc` |
 | `fig02_agnesi.py` | Fig. 2 Agnesi fit along 34.32°E | `wrf_static_d02.nc` |
-| – | Fig. 3 synoptic maps | not included |
+| – | Fig. 3 synoptic maps | image from wetter3.de (see "Observations") |
 | `fig04_satellite.py` | Fig. 4 satellite sequence | Meteologix screenshots (see "Observations") |
 | `fig05_obs_precip.py` | Fig. 5 kriging of the gauges and IMERG | `data/obs/mgm_event_totals.csv`, `IMERG_LateRun_V07B_hourly_D02grid.nc` |
 | `fig06_taylor_wdir.py` | Fig. 6 Taylor diagrams and wind-direction errors | `taylor_per_station.json`, `wind_dir_hist.json`, `wind_dir_stats.json` |
@@ -127,8 +128,9 @@ is small and is included in full, with its inputs, in `model/idealized_2d/`.
 * **ERA5** initial and boundary conditions are available from the Copernicus
   Climate Data Store.
 * **Satellite images (Fig. 4)** are from Meteologix (https://meteologix.com).
-  The assembled figure is `figures/figure_04_satellite.png`; the twelve original
-  screenshots are not included.
+  The assembled figure is `figures/figure_04_satellite.png`.
+* **Synoptic maps (Fig. 3)** are from wetter3.de (GFS analysis):
+  `figures/figure_03_synoptic.png`.
 
 ## Model configuration
 
