@@ -176,7 +176,7 @@ Changes made in response to the reviewers of the first submission:
 The numbered scripts 23–28 read the raw WRF output; the `fig*.py` scripts run
 from the files in `data/processed/`.
 
-## Revision 2 (version 2.0, December 2026)
+## Revision 2 (version 2.0, January 2027)
 
 | item | scripts | output |
 |---|---|---|
@@ -190,18 +190,13 @@ from the files in `data/processed/`.
 | Aerosol fields of MP28 in both terrain runs (Table S2) | `48_aerosol_on_off.py` | `aerosol_on_off.json` |
 | Initial adjustment, vertical-velocity pattern, extremes over land and sea | `40_init_adjustment.py`, `46_dw_dipole.py`, `47_rhetoric_checks.py` | `init_adjustment.json`, `rhetoric_checks.json` |
 | Terrain modification as a stand-alone script | `model/make_mountain_off_terrain.py` | `model/geo_em_mountain_off/` |
+| Idealized 2-D runs with dry and with moist air over the same hill, and the moist run with the latent heating switched off (Sections 2.4 and 4.4, new Fig. 15) | `53_idealized_extract.py`, `54_idealized_stats.py`, `fig15_agnesi.py` | `model/idealized_2d/`, `idealized_agnesi_moist_dry.nc`, `idealized_stats.json`; previous figure in `figures/previous_versions/figure_15_agnesi_rev1.png` |
+| Hourly windward ascent and lee-side subsidence of the control run along 34.32°E (Section 4.4) | `55_windward_ascent.py` | `windward_ascent.json` |
 | Inputs of the idealized dry run of revision 1 | – | `model/idealized_2d/revision1_dry/` |
 
 Corrections to the documentation: the sounding of the idealized run was taken
 at 10:00 UTC (not 09:00 UTC), and the limits of the flattened area were given
 incorrectly (see `model/README.md`). The real-case runs did not change.
-
-Added after version 2.0 (January 2027):
-
-| item | scripts | output |
-|---|---|---|
-| Idealized 2-D runs with dry and with moist air over the same hill, and the moist run with the latent heating switched off (Sections 2.4 and 4.4, new Fig. 15) | `53_idealized_extract.py`, `54_idealized_stats.py`, `fig15_agnesi.py` | `model/idealized_2d/`, `idealized_agnesi_moist_dry.nc`, `idealized_stats.json`; previous figure in `figures/previous_versions/figure_15_agnesi_rev1.png` |
-| Hourly windward ascent and lee-side subsidence of the control run along 34.32°E (Section 4.4) | `55_windward_ascent.py` | `windward_ascent.json` |
 
 The scripts in `analysis/revision2/` read only files of this repository:
 
