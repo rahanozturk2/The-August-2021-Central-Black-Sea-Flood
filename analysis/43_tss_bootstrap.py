@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# EN: Block resampling of the TSS (Table S8).
+# EN: Block resampling of the TSS (Table S5).
 """43_tss_bootstrap.py -- Rev2: TSS'in zaman-blok yeniden orneklemesi (0.1 derece, kutu).
 Bloklar 6 / 12 saat; ayni bloklar butun semalarda (eslesik). %95 aralik ve sema farklari."""
 import os, sys, json, itertools, importlib.util, numpy as np

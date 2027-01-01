@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# EN: Water budget of the land box (Table S7).
+# EN: Water budget of the land box (Table S8).
 """44_landbox_budget.py -- Rev2: su butcesi, KARA KUTUSU
 (kara, 33.0-35.5E, >=41.0N; Bolum 4.3 ile ayni) ve ayni 27 saat. Yontem 31_moisture_budget.py ile ayni;
 fark: hacim = kutu, yuzler = kutu ile disarisi arasindaki her hucre yuzu; yogusma urunleri de sayilir."""

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# EN: Centroid restricted to the land box (Table S4).
+# EN: Centroid restricted to the land box (Table S7).
 """
 39_centroid_box.py -- Rev1: Fig 14 centroid'inin kara kutusu icinde hesaplanmasi.
 Yontem 30_redistribution_extra.py h5_mean ile ayni (faz saatleri, saatlik >= 5 mm/h kara noktalari,

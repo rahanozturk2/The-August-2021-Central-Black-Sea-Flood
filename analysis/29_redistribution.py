@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# EN: Precipitation of the intensification phase: latitude bands, land totals and centroid definitions (Table S4).
+# EN: Precipitation of the intensification phase: latitude bands, land totals and centroid definitions (Table S7).
 """
 29_redistribution.py -- Rev1: yeniden dagilim olculerinin
 acik tanimlari ve MP28 Mountain-ON ile Mountain-OFF'un dogrudan karsilastirmasi.

@@ -180,10 +180,10 @@ from the files in `data/processed/`.
 | Wind-direction verification (Fig. 6d) | `34_wind_dir.py` | `wind_dir_stats.json`, `wind_dir_hist.json` |
 | Correlations of the two precipitation episodes | `35_episode_r.py` | `episode_r.json` |
 | Stability and Froude number: moist stability, sea area, single layers, parcels (Section 4.2) | `36_froude_moist.py`, `37_froude_area.py`, `49_bulk_n2_parcels.py`, `50_parcel_on_off.py` | `froude_moist.json`, `froude_area.json`, `bulk_n2_parcels.json`, `parcel_on_off.json` |
-| Precipitation volumes and centroids (Section 4.3, Table S4) | `29_redistribution.py`, `30_redistribution_extra.py`, `38_box_precip.py`, `39_centroid_box.py`, `41_sea_box_imerg.py`, `45_obs_centroid.py`, `revision2/30_maxima_collocated_volumes_centroids.py` | `redistribution*.json`, `box_precip.json`, `centroid_box.json`, `sea_box_imerg.json`, `obs_centroid.json` |
-| Water-vapour transport and water budgets (Fig. 14, Table S7) | `31_moisture_budget.py`, `44_landbox_budget.py` | `moisture_budget.json`, `ivt_mean_MP28_*.npz`, `landbox_budget.json` |
-| Event-period scores (Table S1) and block resampling of the TSS (Table S8) | `revision2/31_verification_thresholds_event.py`, `43_tss_bootstrap.py` | `tss_bootstrap.json` |
-| Aerosol fields of MP28 in both terrain runs (Table S5) | `48_aerosol_on_off.py` | `aerosol_on_off.json` |
+| Precipitation volumes and centroids (Section 4.3, Table S7) | `29_redistribution.py`, `30_redistribution_extra.py`, `38_box_precip.py`, `39_centroid_box.py`, `41_sea_box_imerg.py`, `45_obs_centroid.py`, `revision2/30_maxima_collocated_volumes_centroids.py` | `redistribution*.json`, `box_precip.json`, `centroid_box.json`, `sea_box_imerg.json`, `obs_centroid.json` |
+| Water-vapour transport and water budgets (Fig. 14, Table S8) | `31_moisture_budget.py`, `44_landbox_budget.py` | `moisture_budget.json`, `ivt_mean_MP28_*.npz`, `landbox_budget.json` |
+| Event-period scores (Table S3) and block resampling of the TSS (Table S5) | `revision2/31_verification_thresholds_event.py`, `43_tss_bootstrap.py` | `tss_bootstrap.json` |
+| Aerosol fields of MP28 in both terrain runs (Table S2) | `48_aerosol_on_off.py` | `aerosol_on_off.json` |
 | Initial adjustment, vertical-velocity pattern, extremes over land and sea | `40_init_adjustment.py`, `46_dw_dipole.py`, `47_rhetoric_checks.py` | `init_adjustment.json`, `rhetoric_checks.json` |
 | Terrain modification as a stand-alone script | `model/make_mountain_off_terrain.py` | `model/geo_em_mountain_off/` |
 | Inputs of the idealized run | – | `model/idealized_2d/` |

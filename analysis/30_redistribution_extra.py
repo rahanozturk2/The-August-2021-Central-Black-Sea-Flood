@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# EN: Accumulated precipitation fields, centroids for several thresholds and latitude profiles (Fig. 14, Table S4).
+# EN: Accumulated precipitation fields, centroids for several thresholds and latitude profiles (Fig. 14, Table S7).
 """
 30_redistribution_extra.py -- Rev1: ek yeniden dagilim olculeri, alti kosu.
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# EN: MP28 aerosol and droplet number in both terrain runs (Section 2.3, Table S5).
+# EN: MP28 aerosol and droplet number in both terrain runs (Section 2.3, Table S2).
 """48_aerosol_on_off.py -- Rev2: MP28 aerosol alanlari Mountain-ON ve Mountain-OFF'ta ne kadar farkli?
 (A) baslangic (9 Agu 00 UTC), D02: deniz ve kara sutunlari, yer yakini, sutun (rho agirlikli), yuzey kaynagi.
 (B) faz boyunca (10 Agu 12 - 11 Agu 15 UTC): akis yukarisi deniz (kiyidan >=30 km, 33.5-35.0E), alt 1655 m ort. QNWFA/QNIFA.
