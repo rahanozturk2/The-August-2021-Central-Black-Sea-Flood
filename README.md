@@ -13,16 +13,16 @@ Between 9 and 12 August 2021 an extreme precipitation event on the northern
 slopes of the Küre Mountains (Kastamonu–Sinop, Turkey) produced 457.5 mm at
 Bozkurt/Mamatlar and caused a catastrophic flood. The event was simulated with
 WRF v4.4.1 at 1 km, five microphysics schemes were tested, the regional terrain
-was flattened in a Mountain-OFF experiment, and an idealized two-dimensional
-dry simulation with a fitted Agnesi hill was used as a dry mechanical reference
-for the flow response.
+was flattened in a Mountain-OFF experiment, and idealized two-dimensional
+simulations with a fitted Agnesi hill, with dry and with moist air, were used to
+examine the role of moist convection in the windward ascent.
 
 ## Repository layout
 
 ```
 analysis/         Python scripts that produce the figures and tables of the paper
   fig*.py           one script per figure
-  00-52_*.py        verification and diagnostic scripts (most read the raw WRF output)
+  00-55_*.py        verification and diagnostic scripts (most read the raw WRF output)
   revision2/        maxima, box volumes, centroids and event-period scores from the files of this repository
   cikofig.py        shared style (fonts, colour scales) and output helper
   paths.py          where the scripts look for data (see "Raw model output" below)
@@ -35,7 +35,7 @@ model/
   namelists/        WRF namelist.input of the control run and the microphysics runs
   geo_em/, geo_em_mountain_off/   WPS static files with the original and the flattened terrain
   make_mountain_off_terrain.py    script of the terrain modification
-  idealized_2d/     input sounding, namelist, hill code and complete output of the idealized 2-D dry run
+  idealized_2d/     input soundings, namelists and hill code of the idealized 2-D runs
 figures/            all figures of the manuscript and the supplement (PNG); earlier versions in
                     previous_versions/, figures of the first response letter in response_revision1/
 ```
@@ -66,16 +66,17 @@ All figures except Figs. 3 and 4 are built entirely from files in this repositor
 | `fig12_onoff.py` | Fig. 12 Mountain-ON minus Mountain-OFF | `onoff.json`, `wrf_static_d02.nc` |
 | `fig13_blocking.py` | Fig. 13 low-level flow in both runs | `hourly/wrf_d02_hourly_MP28*.nc` |
 | `fig14_redistribution.py` | Fig. 14 precipitation and vapour transport | `redistribution_extra.json`, `moisture_budget.json`, `ivt_mean_MP28_*.npz`, `hourly/` |
-| `fig15_agnesi.py` | Fig. 15 idealized 2-D cross-section | `agnesi.json` |
+| `fig15_agnesi.py` | Fig. 15 idealized 2-D dry and moist run | `idealized_agnesi_moist_dry.nc` |
 | `fig_terrain_onoff.py` | Fig. S1 terrain of the two experiments | `wrf_static_d0?.nc` |
 | `figS2_cumulative.py` | Fig. S2 cumulative gauge curves | `data/obs/mgm_hourly_precip_high_impact_stations.csv` |
 
-`fig13_centroid.py` and `fig08_hydrometeors.py` belong to earlier versions of
-the manuscript and are kept for reference.
+`fig13_centroid.py`, `fig08_hydrometeors.py` and `fig15_agnesi_rev1.py` (with
+`20_agnesi.py` → `agnesi.json`) belong to earlier versions of the manuscript and
+are kept for reference.
 
 The derived fields in `data/processed/` were written by the numbered scripts,
 for example `16_froude.py` → `froude.json`, `17_wcross.py` → `wcross.json`,
-`18_onoff.py` → `onoff.json`, `20_agnesi.py` → `agnesi.json`,
+`18_onoff.py` → `onoff.json`,
 `23_fig8_box_series.py` → `fig8_box9_all.json`, `31_moisture_budget.py` →
 `moisture_budget.json` and `ivt_mean_*.npz`. Re-running most of them requires
 the raw WRF output.
@@ -105,9 +106,12 @@ Scripts that need the full output expect it to be unpacked as
 
 and reads `<ROOT>` from the environment variable `BLACKSEA_ROOT`.
 
-The idealized 2-D run (WRF v4.6.1, dry, Agnesi hill h = 1655 m, a = 5.37 km,
+The idealized 2-D runs (WRF v4.6.1, Agnesi hill h = 1655 m, a = 5.37 km,
 upstream sounding from the control run at 42.25°N, 34.32°E, 11 August 10:00 UTC)
-is small and is included in full, with its inputs, in `model/idealized_2d/`.
+are included with their inputs in `model/idealized_2d/` and with their output
+every 10 min (height, vertical velocity, wind, potential temperature, water
+vapour, cloud and precipitation particles, precipitation) in
+`data/processed/idealized_agnesi_moist_dry.nc`.
 
 ## Observations
 
@@ -186,11 +190,18 @@ from the files in `data/processed/`.
 | Aerosol fields of MP28 in both terrain runs (Table S2) | `48_aerosol_on_off.py` | `aerosol_on_off.json` |
 | Initial adjustment, vertical-velocity pattern, extremes over land and sea | `40_init_adjustment.py`, `46_dw_dipole.py`, `47_rhetoric_checks.py` | `init_adjustment.json`, `rhetoric_checks.json` |
 | Terrain modification as a stand-alone script | `model/make_mountain_off_terrain.py` | `model/geo_em_mountain_off/` |
-| Inputs of the idealized run | – | `model/idealized_2d/` |
+| Inputs of the idealized dry run of revision 1 | – | `model/idealized_2d/revision1_dry/` |
 
 Corrections to the documentation: the sounding of the idealized run was taken
 at 10:00 UTC (not 09:00 UTC), and the limits of the flattened area were given
-incorrectly (see `model/README.md`). The model runs did not change.
+incorrectly (see `model/README.md`). The real-case runs did not change.
+
+Added after version 2.0 (January 2027):
+
+| item | scripts | output |
+|---|---|---|
+| Idealized 2-D runs with dry and with moist air over the same hill, and the moist run with the latent heating switched off (Sections 2.4 and 4.4, new Fig. 15) | `53_idealized_extract.py`, `54_idealized_stats.py`, `fig15_agnesi.py` | `model/idealized_2d/`, `idealized_agnesi_moist_dry.nc`, `idealized_stats.json`; previous figure in `figures/previous_versions/figure_15_agnesi_rev1.png` |
+| Hourly windward ascent and lee-side subsidence of the control run along 34.32°E (Section 4.4) | `55_windward_ascent.py` | `windward_ascent.json` |
 
 The scripts in `analysis/revision2/` read only files of this repository:
 

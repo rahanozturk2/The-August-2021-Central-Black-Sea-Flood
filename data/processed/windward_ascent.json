@@ -1,0 +1,234 @@
+{
+ "summary": {
+  "n": 28,
+  "ascent_median": 2.955,
+  "ascent_max": 22.41,
+  "subsidence_median": -2.9299999999999997
+ },
+ "hours": [
+  {
+   "time": "2021-08-10_12:00:00",
+   "ascent": 1.88,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -2.15,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.53
+  },
+  {
+   "time": "2021-08-10_13:00:00",
+   "ascent": 1.81,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -1.97,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.53
+  },
+  {
+   "time": "2021-08-10_14:00:00",
+   "ascent": 1.77,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -1.86,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.59
+  },
+  {
+   "time": "2021-08-10_15:00:00",
+   "ascent": 1.71,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -2.05,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.74
+  },
+  {
+   "time": "2021-08-10_16:00:00",
+   "ascent": 1.14,
+   "ascent_km_upstream": 2.0,
+   "subsidence": -1.91,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.59
+  },
+  {
+   "time": "2021-08-10_17:00:00",
+   "ascent": 1.42,
+   "ascent_km_upstream": 5.0,
+   "subsidence": -3.21,
+   "subsidence_km_downstream": 1.0,
+   "subsidence_z_km": 2.2
+  },
+  {
+   "time": "2021-08-10_18:00:00",
+   "ascent": 6.37,
+   "ascent_km_upstream": 13.0,
+   "subsidence": -1.98,
+   "subsidence_km_downstream": 1.0,
+   "subsidence_z_km": 2.02
+  },
+  {
+   "time": "2021-08-10_19:00:00",
+   "ascent": 12.76,
+   "ascent_km_upstream": 9.0,
+   "subsidence": -1.61,
+   "subsidence_km_downstream": 3.0,
+   "subsidence_z_km": 2.59
+  },
+  {
+   "time": "2021-08-10_20:00:00",
+   "ascent": 9.48,
+   "ascent_km_upstream": 13.0,
+   "subsidence": -2.86,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.73
+  },
+  {
+   "time": "2021-08-10_21:00:00",
+   "ascent": 5.34,
+   "ascent_km_upstream": 7.0,
+   "subsidence": -1.5,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.47
+  },
+  {
+   "time": "2021-08-10_22:00:00",
+   "ascent": 12.53,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -3.38,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.9
+  },
+  {
+   "time": "2021-08-10_23:00:00",
+   "ascent": 5.24,
+   "ascent_km_upstream": 7.0,
+   "subsidence": -2.85,
+   "subsidence_km_downstream": 1.0,
+   "subsidence_z_km": 2.54
+  },
+  {
+   "time": "2021-08-11_00:00:00",
+   "ascent": 1.91,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -2.9,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.59
+  },
+  {
+   "time": "2021-08-11_01:00:00",
+   "ascent": 3.07,
+   "ascent_km_upstream": 9.0,
+   "subsidence": -3.04,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.82
+  },
+  {
+   "time": "2021-08-11_02:00:00",
+   "ascent": 3.14,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -3.16,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.82
+  },
+  {
+   "time": "2021-08-11_03:00:00",
+   "ascent": 2.2,
+   "ascent_km_upstream": 6.0,
+   "subsidence": -2.96,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.59
+  },
+  {
+   "time": "2021-08-11_04:00:00",
+   "ascent": 2.6,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -3.58,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.73
+  },
+  {
+   "time": "2021-08-11_05:00:00",
+   "ascent": 3.18,
+   "ascent_km_upstream": 13.0,
+   "subsidence": -1.83,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.59
+  },
+  {
+   "time": "2021-08-11_06:00:00",
+   "ascent": 2.84,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -3.9,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 2.0
+  },
+  {
+   "time": "2021-08-11_07:00:00",
+   "ascent": 11.32,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -3.96,
+   "subsidence_km_downstream": 1.0,
+   "subsidence_z_km": 4.76
+  },
+  {
+   "time": "2021-08-11_08:00:00",
+   "ascent": 10.04,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -2.44,
+   "subsidence_km_downstream": 1.0,
+   "subsidence_z_km": 2.81
+  },
+  {
+   "time": "2021-08-11_09:00:00",
+   "ascent": 22.41,
+   "ascent_km_upstream": 12.0,
+   "subsidence": -2.87,
+   "subsidence_km_downstream": 1.0,
+   "subsidence_z_km": 2.3
+  },
+  {
+   "time": "2021-08-11_10:00:00",
+   "ascent": 13.58,
+   "ascent_km_upstream": 10.0,
+   "subsidence": -3.53,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 2.0
+  },
+  {
+   "time": "2021-08-11_11:00:00",
+   "ascent": 2.75,
+   "ascent_km_upstream": 9.0,
+   "subsidence": -3.77,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.74
+  },
+  {
+   "time": "2021-08-11_12:00:00",
+   "ascent": 2.44,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -4.21,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.74
+  },
+  {
+   "time": "2021-08-11_13:00:00",
+   "ascent": 4.07,
+   "ascent_km_upstream": 4.0,
+   "subsidence": -4.43,
+   "subsidence_km_downstream": 1.0,
+   "subsidence_z_km": 2.96
+  },
+  {
+   "time": "2021-08-11_14:00:00",
+   "ascent": 2.37,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -5.22,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.73
+  },
+  {
+   "time": "2021-08-11_15:00:00",
+   "ascent": 1.7,
+   "ascent_km_upstream": 3.0,
+   "subsidence": -4.63,
+   "subsidence_km_downstream": 2.0,
+   "subsidence_z_km": 1.82
+  }
+ ]
+}

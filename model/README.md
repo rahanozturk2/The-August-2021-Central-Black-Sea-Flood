@@ -60,16 +60,36 @@ These limits came from the inland lakes of step 3.
 
 ## `idealized_2d/`
 
-Idealized two-dimensional dry simulation (WRF v4.6.1, `em_hill2d_x`): Agnesi
-hill with h = 1655 m and a = 5.37 km fitted to the WRF terrain along 34.32°E
-(Fig. 2).
+Idealized two-dimensional simulations (WRF v4.6.1, `em_hill2d_x`): Agnesi hill
+with h = 1655 m and a = 5.37 km fitted to the WRF terrain along 34.32°E (Fig. 2).
+The three runs use the same hill, grid, wind and temperature; they have no
+surface fluxes, radiation, boundary-layer scheme or Coriolis force.
 
-| file | content |
-|---|---|
-| `input_sounding` | profile of the control run at 42.25°N, 34.32°E on 11 August 2021 at 10:00 UTC: height (m), potential temperature (K), water vapour (0), u, v (m s⁻¹). The model x direction is north–south, so u is the magnitude of the meridional wind; the reversal of this wind above about 8.6 km in the control run is therefore not represented |
-| `namelist.input` | namelist of the run |
-| `module_initialize_ideal.F` | WRF file `dyn_em/module_initialize_ideal.F` with the hill parameters `hm = 1655.` and `xa = 5.37` (case `hill2d_x`) |
-| `wrfout_d01_0001` | complete output, read by `analysis/20_agnesi.py` (Fig. 15) |
+| folder | run | namelist settings |
+|---|---|---|
+| `dry/` | dry air | `mp_physics = 0`, no water vapour in the sounding |
+| `moist/` | moist air, aerosol-aware Thompson scheme | `mp_physics = 28` |
+| `moist_heating_off/` | as `moist/`, latent heating of the microphysics switched off | `mp_physics = 28`, `no_mp_heating = 1` |
+
+Every folder contains `namelist.input` and `input_sounding`. The sounding is the
+profile of the control run at 42.25°N, 34.32°E on 11 August 2021 at 10:00 UTC.
+The first line gives the surface pressure (hPa), potential temperature (K) and
+water vapour (g kg⁻¹); the columns are height (m), potential temperature (K),
+water vapour (g kg⁻¹), u and v (m s⁻¹). The model x direction is north–south, so
+u is the northerly wind component; it reverses above about 8.6 km.
+
+`module_initialize_ideal.F` is the WRF file `dyn_em/module_initialize_ideal.F`
+with the hill parameters `hm = 1655.` and `xa = 5.37` (case `hill2d_x`).
+
+The output every 10 min is in `../data/processed/idealized_agnesi_moist_dry.nc`
+(written by `analysis/53_idealized_extract.py`, read by `54_idealized_stats.py`
+and `fig15_agnesi.py`).
+
+`revision1_dry/` contains the sounding, the namelist and the complete output of
+the dry run of the earlier manuscript versions (former Fig. 15, read by
+`analysis/20_agnesi.py`). Its sounding uses the magnitude of the meridional wind
+at all levels, so the reversal above about 8.6 km is not represented, and a
+surface pressure of 1000 hPa.
 
 Correction in version 2.0: earlier versions of this file gave 09:00 UTC and
 42.2°N, 34.3°E for the sounding.

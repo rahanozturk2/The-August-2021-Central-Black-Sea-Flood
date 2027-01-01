@@ -1,131 +1,67 @@
 # -*- coding: utf-8 -*-
 """
-fig15_agnesi.py -- Figure 15: idealize 2D kuru Agnesi kosumunun w ve theta kesiti.
-
-Fig. 11 (gercek vaka) ile ayni tasarim dili: w golgeli, izentroplar siyah,
-arazi kahverengi, akis soldan. Boylece iki figur zihinsel olarak ust uste
-okunabiliyor. Ust eksende "zirveden uzaklik" verilir; Fig. 11'de zirve
-41.7425N'de.
-
-DIKKAT -- olcek farki:
-  Bu figurun renk olcegi +-6 m/s. Fig. 11'inki -6...+14 m/s. Kuru kosumun
-  yukselisi (+2.6) gercek vakanin besde biri; ayni olcek kullanilsaydi
-  yapinin tamami solgun kalirdi. Caption'da belirtiliyor.
+fig15_agnesi.py -- Figure 15: vertical velocity and potential temperature of the
+dry and the moist idealized 2-D run, at the time of the strongest windward ascent
+of the moist run (23 h). Input: idealized_agnesi_moist_dry.nc.
 """
 import os
-import sys
-import json
 
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
+from netCDF4 import Dataset
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cikofig import use_style, save, BASE
+from cikofig import use_style, save
 from paths import DATA
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(DATA, "agnesi.json")
-
-WLEV = np.arange(-6, 6.01, 0.5)
-THLEV = np.arange(280, 400, 2)
-ZTOP = 12.0
-XLIM = (60.0, 145.0)
+F = 24
+RED, BLUE, GREEN, BROWN = "#B2182B", "#2166AC", "#1B7837", "#6B5B4B"
 
 
 def main():
     use_style()
-    D = json.load(open(CACHE, encoding="utf-8"))
-    x = np.array(D["x"], float)
-    hgt = np.array(D["hgt"], float) / 1000.0
-    w = np.array(D["w"], float)
-    z = np.array(D["z"], float) / 1000.0
-    th = np.array(D["th"], float)
-    xc = D["fit"]["xc"]
-
-    # Grid arazi-takipli: her sutunu ORTAK yukseklik gridine interpole et.
-    # (Aksi halde arazi ile alan arasinda yapay bosluk kalir.)
-    zc = np.arange(0.0, ZTOP + 0.001, 0.05)
-    wi = np.full((zc.size, x.size), np.nan)
-    ti = np.full((zc.size, x.size), np.nan)
-    for i in range(x.size):
-        m = zc >= hgt[i]
-        wi[m, i] = np.interp(zc[m], z[:, i], w[:, i])
-        ti[m, i] = np.interp(zc[m], z[:, i], th[:, i])
-    w, th = wi, ti
-
-    fig, ax = plt.subplots(figsize=(18.5, 10.2))
-    norm = TwoSlopeNorm(vmin=WLEV[0], vcenter=0.0, vmax=WLEV[-1])
-    cf = ax.contourf(x, zc, w, levels=WLEV, cmap="RdBu_r", norm=norm,
-                     extend="both", zorder=2)
-    cl = ax.contour(x, zc, th, levels=THLEV, colors="#111111", linewidths=1.0,
-                    alpha=0.75, zorder=3)
-    ax.clabel(cl, levels=THLEV[::4], fmt="%d K", fontsize=BASE - 8, inline=True)
-
-    ax.fill_between(x, 0, hgt, color="#6B5B4B", zorder=5)
-    ax.plot(x, hgt, color="#2E2013", lw=2.0, zorder=6)
-    ax.axvline(xc, color="#3A2A1A", lw=1.8, ls=":", zorder=6)
-    ax.text(xc - 1.2, ZTOP * 0.955, "crest", rotation=90, fontsize=BASE - 6,
-            color="#3A2A1A", fontweight="bold", ha="right", va="top", zorder=8)
-
-    iz, ix = np.unravel_index(np.nanargmax(w), w.shape)
-    jz, jx = np.unravel_index(np.nanargmin(w), w.shape)
-    ax.annotate(f"maximum ascent\n{w[iz,ix]:+.2f} m s$^{{-1}}$\n"
-                f"{x[ix]-xc:+.0f} km from crest, {zc[iz]:.1f} km",
-                xy=(x[ix], zc[iz]), xytext=(120.0, 8.6), fontsize=BASE - 5,
-                fontweight="bold", ha="left", zorder=9,
-                bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#B2182B",
-                          lw=2.0, alpha=0.96),
-                arrowprops=dict(arrowstyle="-|>", lw=2.2, color="#B2182B",
-                                shrinkA=0, shrinkB=6))
-    ax.annotate(f"lee-side subsidence\n{w[jz,jx]:+.2f} m s$^{{-1}}$\n"
-                f"{x[jx]-xc:+.0f} km from crest, {zc[jz]:.1f} km",
-                xy=(x[jx], zc[jz]), xytext=(112.0, 4.4), fontsize=BASE - 5,
-                fontweight="bold", ha="left", zorder=9,
-                bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#2166AC",
-                          lw=2.0, alpha=0.96),
-                arrowprops=dict(arrowstyle="-|>", lw=2.2, color="#2166AC",
-                                shrinkA=0, shrinkB=6))
-
-    # windward yamacta ne kadar zayif oldugu
-    wd = w[:, (x >= xc - 14) & (x < xc)]
-    wd = wd[np.isfinite(wd)]
-    ax.text(xc - 7, 9.6, f"windward slope\nmax ascent only {wd.max():+.2f} m s$^{{-1}}$",
-            fontsize=BASE - 5, fontweight="bold", ha="center", va="center",
-            zorder=9, color="#5A4A22",
-            bbox=dict(boxstyle="round,pad=0.32", fc="#FFFBEC", ec="#8A7A42",
-                      lw=2.0, alpha=0.96))
-
-    ax.annotate("", xy=(74.0, 11.2), xytext=(62.0, 11.2),
-                arrowprops=dict(arrowstyle="-|>", lw=3.2, color="#1B4F72"), zorder=8)
-    ax.text(68.0, 11.35, "inflow", fontsize=BASE - 5, fontweight="bold",
-            color="#1B4F72", ha="center", va="bottom", zorder=8)
-
-    ax.set_xlim(*XLIM)
-    ax.set_ylim(0, ZTOP)
-    ax.set_xlabel("Distance along the 2-D domain (km)", fontsize=BASE)
-    ax.set_ylabel("Height (km)", fontsize=BASE)
-    ax.grid(True, ls=":", alpha=0.35)
-
-    sec = ax.secondary_xaxis("top", functions=(lambda v: v - xc, lambda d: d + xc))
-    sec.set_xlabel("Distance from the crest (km)", fontsize=BASE - 2, labelpad=10)
-    sec.tick_params(labelsize=BASE - 5)
-
-    cb = fig.colorbar(cf, ax=ax, orientation="vertical", pad=0.015, aspect=26,
-                      ticks=np.arange(-6, 6.1, 2))
-    cb.set_label("Vertical velocity  w (m s$^{-1}$)", fontsize=BASE)
-    cb.ax.tick_params(labelsize=BASE - 5)
-
-    fig.tight_layout()
-    save(fig, "figure_15_agnesi")
+    plt.rcParams.update({"font.size": F, "axes.titlesize": F + 1, "axes.labelsize": F,
+                         "xtick.labelsize": F - 2, "ytick.labelsize": F - 2})
+    n = Dataset(os.path.join(DATA, "idealized_agnesi_moist_dry.nc"))
+    x, h = np.asarray(n["x"][:]), np.asarray(n["terrain"][:]) / 1e3
+    k = int(np.abs(np.asarray(n["time"][:]) - 23.).argmin())
+    wind, lee = (x >= -14) & (x < 0), (x > 0) & (x < 15)
+    zc, lev = np.arange(0, 12.01, .04), np.arange(-12, 12.1, 1)
+    fig, axes = plt.subplots(1, 2, figsize=(24, 10.5), sharey=True, gridspec_kw=dict(wspace=.06))
+    for a, r, title in zip(axes, ("dry", "moist"), ("(a) Dry run", "(b) Moist run")):
+        z, w, th = (np.asarray(n[r][v][k], float) for v in ("z", "w", "theta"))
+        z = z / 1e3
+        grid = lambda v: np.array([np.where(zc >= h[i], np.interp(zc, z[:, i], v[:, i]), np.nan)
+                                   for i in range(x.size)]).T
+        cf = a.contourf(x, zc, grid(w), lev, cmap="RdBu_r", norm=TwoSlopeNorm(0, -12, 12), extend="both")
+        a.contour(x, zc, grid(th), np.arange(280, 400, 2), colors="#111", linewidths=.9, alpha=.6)
+        if r == "moist":
+            a.contour(x, zc, grid(np.asarray(n[r]["qhyd"][k], float)), [.1], colors=GREEN, linewidths=3)
+        a.fill_between(x, 0, h, color=BROWN, zorder=5)
+        a.axvline(0, color="k", ls=":", lw=1.8)
+        a.set(xlim=(-40, 30), ylim=(0, 12), xlabel="Distance from the crest (km)", title=title)
+        a.set_xticks(range(-30, 21, 10))
+        a.grid(False)
+        for m, pick, col, name, pos in ((wind, np.argmax, RED, "windward ascent", (-27, 10.3)),
+                                        (lee, np.argmin, BLUE, "lee-side\nsubsidence", (8, 9.9))):
+            q = np.where(z < 12, w, 0)[:, m]
+            j, i = np.unravel_index(pick(q), q.shape)
+            sign = "−" if q[j, i] < 0 else "+"
+            a.annotate(name + "\n" + sign + f"{abs(q[j, i]):.1f} m s$^{{-1}}$", xy=(x[m][i], z[:, m][j, i]),
+                       xytext=pos, color=col, fontsize=F - 2, va="center", zorder=8,
+                       bbox=dict(boxstyle="round,pad=.3", fc="white", ec=col, lw=2.5, alpha=.95),
+                       arrowprops=dict(arrowstyle="-|>", color=col, lw=3, mutation_scale=26))
+    n.close()
+    axes[0].set_ylabel("Height (km)")
+    axes[0].annotate("", xy=(-25, .75), xytext=(-38, .75), zorder=6,
+                     arrowprops=dict(arrowstyle="-|>", lw=4, color="#1B4F72", mutation_scale=30))
+    axes[0].text(-24, .78, "inflow", color="#1B4F72", va="center", fontsize=F - 2, zorder=6)
+    cb = fig.colorbar(cf, ax=axes, pad=.012, aspect=24, ticks=np.arange(-12, 13, 4))
+    cb.set_label("Vertical velocity (m s$^{-1}$)")
+    save(fig, "figure_15_agnesi", dpi=270)
     plt.close(fig)
-
-    print(f"  w max {w[iz,ix]:+.2f} @ {x[ix]-xc:+.0f} km from crest, {zc[iz]:.2f} km")
-    print(f"  w min {w[jz,jx]:+.2f} @ {x[jx]-xc:+.0f} km from crest, {zc[jz]:.2f} km")
-    print(f"  windward (crest-14..crest): max {wd.max():+.2f}, min {wd.min():+.2f}")
-    print(f"  upstream U = {D['u_upstream']:.2f} m/s (son adim), N = {D['N']:.4f}")
 
 
 if __name__ == "__main__":

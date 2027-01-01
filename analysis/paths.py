@@ -7,7 +7,8 @@ Everything that ships with the repository is addressed relative to this file:
                             the corrected IMERG file, Taylor statistics
   OBS   -> data/obs         station products derived from the MGM records
   FIG   -> figures          where the fig*.py scripts write their PNGs
-  IDEAL -> model/idealized_2d/wrfout_d01_0001   idealized 2-D dry run output
+  IDEAL -> model/idealized_2d/revision1_dry/wrfout_d01_0001   idealized 2-D dry run
+                            of revision 1
 
 The raw WRF output (about 85 GB for the six runs) is NOT on GitHub; it is
 archived separately (see model/README.md).  Scripts that read wrfout files
@@ -24,7 +25,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(REPO, "data", "processed")
 OBS = os.path.join(REPO, "data", "obs")
 FIG = os.path.join(REPO, "figures")
-IDEAL = os.path.join(REPO, "model", "idealized_2d", "wrfout_d01_0001")
+IDEAL = os.path.join(REPO, "model", "idealized_2d", "revision1_dry", "wrfout_d01_0001")
 
 ROOT = os.environ.get("BLACKSEA_ROOT", r"C:\Rahan\ITU\DR_Mountain")
 CAL = os.path.join(ROOT, "Calisma")

@@ -1,0 +1,46 @@
+{
+ "dry": {
+  "ascent_median": 1.068,
+  "ascent_max": 1.362,
+  "ascent_min": 0.657,
+  "ascent_max_time_h": 3.167,
+  "ascent_max_x_km": -1.0,
+  "ascent_max_z_km": 5.111,
+  "ascent_median_h1_3": 1.123,
+  "subsidence_median": -6.105,
+  "subsidence_x_median_km": 3.0,
+  "upstream_wind_start": 9.163,
+  "upstream_wind_end": 1.865,
+  "upstream_wind_min": 1.843
+ },
+ "moist": {
+  "ascent_median": 4.328,
+  "ascent_max": 10.196,
+  "ascent_min": 1.846,
+  "ascent_max_time_h": 23.0,
+  "ascent_max_x_km": -8.0,
+  "ascent_max_z_km": 2.256,
+  "ascent_median_h1_3": 5.103,
+  "subsidence_median": -5.419,
+  "subsidence_x_median_km": 3.0,
+  "upstream_wind_start": 9.173,
+  "upstream_wind_end": 10.209,
+  "upstream_wind_min": 7.452,
+  "cloud_top_max_km": 11.829
+ },
+ "moist_heating_off": {
+  "ascent_median": 1.252,
+  "ascent_max": 1.524,
+  "ascent_min": 0.896,
+  "ascent_max_time_h": 2.5,
+  "ascent_max_x_km": -3.0,
+  "ascent_max_z_km": 1.508,
+  "ascent_median_h1_3": 1.503,
+  "subsidence_median": -5.952,
+  "subsidence_x_median_km": 3.0,
+  "upstream_wind_start": 9.173,
+  "upstream_wind_end": 3.461,
+  "upstream_wind_min": 3.461,
+  "cloud_top_max_km": 6.533
+ }
+}
